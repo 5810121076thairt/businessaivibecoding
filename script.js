@@ -21,6 +21,7 @@ const translations = {
     navOutcomes: 'สิ่งที่จะได้เรียนรู้',
     navSyllabus: 'เนื้อหาหลักสูตร',
     navHub: 'แบบฝึกหัด & ทดสอบ',
+    navPortal: 'ระบบนักศึกษา',
     navTools: 'เครื่องมือ AI',
     navProjects: 'โปรเจกต์ตัวอย่าง',
     navFaq: 'FAQ',
@@ -215,7 +216,9 @@ const translations = {
     chatResetTitle: 'เริ่มสนทนาใหม่',
     chatPlaceholder: 'พิมพ์คำถามเกี่ยวกับรายวิชานี้...',
     hubTitle: 'ระบบ <span class="gradient-text">แบบฝึกหัด ใบงาน และแบบทดสอบ</span>',
-    hubSubtitle: 'ฝึกปฏิบัติครบทั้ง 6 บทเรียน บันทึกใบงาน และทำแบบทดสอบวัดผล พร้อมติดตามความก้าวหน้าทั้งหมดอัตโนมัติ (บันทึกในเครื่องแบบ Offline)'
+    hubSubtitle: 'ฝึกปฏิบัติครบทั้ง 6 บทเรียน บันทึกใบงาน และทำแบบทดสอบวัดผล พร้อมติดตามความก้าวหน้าทั้งหมดอัตโนมัติ (บันทึกในเครื่องแบบ Offline)',
+    portalTitle: 'ระบบ <span class="gradient-text">นักศึกษา เช็คชื่อ และส่งงาน</span>',
+    portalSubtitle: 'บันทึกข้อมูลนักศึกษา เช็คชื่อเข้าเรียน และส่งลิงก์ผลงานเข้าสู่ Google Sheet อัตโนมัติ (Sheet ID: 1SwMaon-AgXCm2_MRW1JQSAHWzB9Y3UjJQp0udDUaFjQ)'
   },
 
   en: {
@@ -237,6 +240,7 @@ const translations = {
     navOutcomes: 'Outcomes',
     navSyllabus: 'Syllabus',
     navHub: 'Practice & Quiz',
+    navPortal: 'Student Portal',
     navTools: 'AI Tools',
     navProjects: 'Projects',
     navFaq: 'FAQ',
@@ -431,7 +435,9 @@ const translations = {
     chatResetTitle: 'Reset conversation',
     chatPlaceholder: 'Ask a question about this course...',
     hubTitle: 'Interactive <span class="gradient-text">Exercises, Worksheets & Quiz</span>',
-    hubSubtitle: 'Complete all 6 module exercises, save practical business worksheets, take the 10-question assessment, and track your full progress offline.'
+    hubSubtitle: 'Complete all 6 module exercises, save practical business worksheets, take the 10-question assessment, and track your full progress offline.',
+    portalTitle: 'Student <span class="gradient-text">Info, Attendance & Submissions</span>',
+    portalSubtitle: 'Automatically log student registration, class attendance, and assignment links to Google Sheet (ID: 1SwMaon-AgXCm2_MRW1JQSAHWzB9Y3UjJQp0udDUaFjQ).'
   }
 };
 
@@ -710,6 +716,7 @@ function setLanguage(lang) {
   renderVibeSimulator();
   if (typeof renderChatQuickReplies === 'function') renderChatQuickReplies();
   if (typeof renderLearningHub === 'function') renderLearningHub();
+  if (typeof renderStudentPortal === 'function') renderStudentPortal();
   requestAnimationFrame(recalcOpenAccordions);
 }
 
@@ -990,6 +997,11 @@ const chatKnowledgeBase = [
     keywords: ['ลงทะเบียน', 'สมัคร', 'ติดต่อ', 'ผู้สอน', 'รหัสวิชา', 'หน่วยกิต', 'register', 'contact', 'instructor', 'credit', 'enroll'],
     th: 'คุณสามารถกดปุ่ม "ลงทะเบียน / สอบถาม" ที่แถบเมนูด้านบน หรือส่วนท้ายของหน้าเว็บเพื่อเปิดฟอร์มติดต่อผู้สอนได้เลยครับ (ในหน้าเว็บมีพื้นที่ระบุรหัสวิชา หน่วยกิต และชื่อผู้สอนที่สามารถปรับแก้ได้ตามสถานศึกษา)',
     en: 'You can click the "Register / Inquire" button in the top navigation bar or at the bottom CTA section to open the inquiry form (course code, credits, and instructor info are displayed in the Contact section).'
+  },
+  {
+    keywords: ['เช็คชื่อ', 'ส่งงาน', 'ข้อมูลนักศึกษา', 'google sheet', 'attendance', 'submit', 'student portal', 'ลงทะเบียนนักศึกษา'],
+    th: 'ในส่วน "ระบบนักศึกษา" (#student-portal) นักศึกษาสามารถทำได้ 3 อย่างและบันทึกเข้า Google Sheet อัตโนมัติ:\n1. ลงทะเบียนข้อมูลนักศึกษา (รหัส, ชื่อ, หมู่เรียน, อีเมล, ช่องทางติดต่อ)\n2. เช็คชื่อเข้าเรียน (เลือก Module 1–6 และสถานะมาเรียน/สาย/ออนไลน์)\n3. ส่งงาน/โปรเจกต์ (เลือกรายการงานและแนบลิงก์ผลงาน)\nพร้อมประวัติการส่งและปุ่มดาวน์โหลด CSV',
+    en: 'In the "Student Portal" (#student-portal) section, students can submit 3 types of records synced automatically to Google Sheet:\n1. Student Registration Info\n2. Class Attendance Check-in (Modules 1–6)\n3. Assignment / Project URL Submissions\nIncludes a local history log and CSV export.'
   },
   {
     keywords: ['แบบฝึกหัด', 'ใบงาน', 'แบบทดสอบ', 'progress', 'ความก้าวหน้า', 'quiz', 'worksheet', 'exercise', 'ฝึกปฏิบัติ'],

@@ -79,6 +79,7 @@
           <li><a href="#outcomes" data-i18n="navOutcomes">สิ่งที่จะได้เรียนรู้</a></li>
           <li><a href="#syllabus" data-i18n="navSyllabus">เนื้อหาหลักสูตร</a></li>
           <li><a href="#learning-hub" data-i18n="navHub">แบบฝึกหัด & ทดสอบ</a></li>
+          <li><a href="#student-portal" data-i18n="navPortal">ระบบนักศึกษา</a></li>
           <li><a href="#tools" data-i18n="navTools">เครื่องมือ AI</a></li>
           <li><a href="#projects" data-i18n="navProjects">โปรเจกต์ตัวอย่าง</a></li>
           <li><a href="#faq" data-i18n="navFaq">FAQ</a></li>
@@ -110,6 +111,7 @@
         <a href="#outcomes" onclick="closeMobileMenu()" data-i18n="navOutcomes">สิ่งที่จะได้เรียนรู้</a>
         <a href="#syllabus" onclick="closeMobileMenu()" data-i18n="navSyllabus">เนื้อหาหลักสูตร</a>
         <a href="#learning-hub" onclick="closeMobileMenu()" data-i18n="navHub">แบบฝึกหัด & ทดสอบ</a>
+        <a href="#student-portal" onclick="closeMobileMenu()" data-i18n="navPortal">ระบบนักศึกษา</a>
         <a href="#tools" onclick="closeMobileMenu()" data-i18n="navTools">เครื่องมือ AI</a>
         <a href="#projects" onclick="closeMobileMenu()" data-i18n="navProjects">โปรเจกต์ตัวอย่าง</a>
         <a href="#faq" onclick="closeMobileMenu()" data-i18n="navFaq">FAQ</a>
@@ -560,6 +562,169 @@
     </section>
 
     <!-- =========================================
+         Student Portal (Info, Attendance, Assignment -> Google Sheet)
+         ========================================= -->
+    <section id="student-portal">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Google Sheets Auto-Sync</span>
+          <h2 class="section-title" data-i18n-html="portalTitle">ระบบ <span class="gradient-text">นักศึกษา เช็คชื่อ และส่งงาน</span></h2>
+          <p class="section-subtitle" data-i18n="portalSubtitle">
+            บันทึกข้อมูลนักศึกษา เช็คชื่อเข้าเรียน และส่งลิงก์ผลงานเข้าสู่ Google Sheet อัตโนมัติ (Sheet ID: 1SwMaon-AgXCm2_MRW1JQSAHWzB9Y3UjJQp0udDUaFjQ)
+          </p>
+        </div>
+
+        <!-- Google Sheet Connection Bar -->
+        <div class="sheet-bar reveal">
+          <div class="sheet-bar-info">
+            <span class="sheet-dot pending" id="sheetStatusDot"></span>
+            <div>
+              <strong id="sheetStatusText">รอใส่ Web App URL เพื่อส่งเข้า Google Sheet อัตโนมัติ</strong>
+              <span class="sheet-id-sub">Sheet ID: 1SwMaon-AgXCm2_MRW1JQSAHWzB9Y3UjJQp0udDUaFjQ</span>
+            </div>
+          </div>
+          <div class="sheet-bar-actions">
+            <a href="https://docs.google.com/spreadsheets/d/1SwMaon-AgXCm2_MRW1JQSAHWzB9Y3UjJQp0udDUaFjQ/edit" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" id="openSheetLinkBtn">เปิด Google Sheet</a>
+            <button type="button" class="btn btn-primary btn-sm" id="configSheetBtn" onclick="openSheetConfigModal()">ตั้งค่า Web App URL</button>
+          </div>
+        </div>
+
+        <!-- Portal Tabs -->
+        <div class="hub-tabs reveal" role="tablist">
+          <button type="button" class="hub-tab-btn active" data-portal-tab="student" id="portalTabStBtn" onclick="switchPortalTab('student')">1. ลงทะเบียนนักศึกษา</button>
+          <button type="button" class="hub-tab-btn" data-portal-tab="attendance" id="portalTabAttBtn" onclick="switchPortalTab('attendance')">2. เช็คชื่อเข้าเรียน</button>
+          <button type="button" class="hub-tab-btn" data-portal-tab="assignment" id="portalTabAsgBtn" onclick="switchPortalTab('assignment')">3. ส่งงาน / โปรเจกต์</button>
+        </div>
+
+        <div class="portal-layout reveal">
+          <!-- Left: Active Form -->
+          <div class="card">
+            <!-- Tab 1: Student Info -->
+            <div class="portal-pane active" id="portalPane-student">
+              <form id="studentInfoForm">
+                <div class="grid-2" style="gap:14px;">
+                  <div class="form-group">
+                    <label for="stStudentId" id="lblStId">รหัสนักศึกษา *</label>
+                    <input type="text" id="stStudentId" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="stFullName" id="lblStName">ชื่อ - นามสกุล *</label>
+                    <input type="text" id="stFullName" required />
+                  </div>
+                </div>
+                <div class="grid-2" style="gap:14px;">
+                  <div class="form-group">
+                    <label for="stSection" id="lblStSec">หมู่เรียน / สาขาวิชา *</label>
+                    <input type="text" id="stSection" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="stEmail" id="lblStEmail">อีเมลนักศึกษา *</label>
+                    <input type="email" id="stEmail" placeholder="student@university.ac.th" required />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="stContact" id="lblStContact">เบอร์โทร หรือ Line ID</label>
+                  <input type="text" id="stContact" />
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;" id="btnStSubmit">บันทึกข้อมูลนักศึกษาอัตโนมัติ</button>
+                <div class="hub-feedback" id="studentFormFb"></div>
+              </form>
+            </div>
+
+            <!-- Tab 2: Attendance Check-in -->
+            <div class="portal-pane" id="portalPane-attendance">
+              <form id="attendanceForm">
+                <div class="grid-2" style="gap:14px;">
+                  <div class="form-group">
+                    <label for="attStudentId" id="lblAttId">รหัสนักศึกษา *</label>
+                    <input type="text" id="attStudentId" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="attFullName" id="lblAttName">ชื่อ - นามสกุล *</label>
+                    <input type="text" id="attFullName" required />
+                  </div>
+                </div>
+                <div class="grid-2" style="gap:14px;">
+                  <div class="form-group">
+                    <label for="attSession" id="lblAttSession">ครั้งที่เรียน / หัวข้อ *</label>
+                    <select id="attSession">
+                      <option value="Module 1: AI Vibecode Foundations">Module 1: AI Vibecode Foundations</option>
+                      <option value="Module 2: Wireframe & Brand Identity">Module 2: Wireframe & Brand Identity</option>
+                      <option value="Module 3: Prompting & Building Web">Module 3: Prompting & Building Web</option>
+                      <option value="Module 4: UX/UI & Responsive">Module 4: UX/UI & Responsive</option>
+                      <option value="Module 5: Business Tools & PDPA">Module 5: Business Tools & PDPA</option>
+                      <option value="Module 6: Deployment & Pitching">Module 6: Deployment & Pitching</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="attStatus" id="lblAttStatus">สถานะการเข้าเรียน *</label>
+                    <select id="attStatus">
+                      <option value="Present" id="optAtt1">มาเรียน (Present)</option>
+                      <option value="Late" id="optAtt2">มาสาย (Late)</option>
+                      <option value="Online" id="optAtt3">เรียนออนไลน์ (Online)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="attNote" id="lblAttNote">หมายเหตุ (ไม่บังคับ)</label>
+                  <input type="text" id="attNote" />
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;" id="btnAttSubmit">เช็คชื่อเข้าเรียนทันที</button>
+                <div class="hub-feedback" id="attendanceFormFb"></div>
+              </form>
+            </div>
+
+            <!-- Tab 3: Assignment Submission -->
+            <div class="portal-pane" id="portalPane-assignment">
+              <form id="assignmentForm">
+                <div class="grid-2" style="gap:14px;">
+                  <div class="form-group">
+                    <label for="asgStudentId" id="lblAsgId">รหัสนักศึกษา *</label>
+                    <input type="text" id="asgStudentId" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="asgFullName" id="lblAsgName">ชื่อ - นามสกุล *</label>
+                    <input type="text" id="asgFullName" required />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="asgTopic" id="lblAsgTopic">เลือกงานที่ส่ง *</label>
+                  <select id="asgTopic">
+                    <option value="Worksheet 1: Business Idea & Goal">Worksheet 1: Business Idea & Goal</option>
+                    <option value="Worksheet 2: Brand Blueprint">Worksheet 2: Brand Blueprint</option>
+                    <option value="Worksheet 3: Main Prompt & index.html">Worksheet 3: Main Prompt & index.html</option>
+                    <option value="Worksheet 4: UX/UI & Responsive QA">Worksheet 4: UX/UI & Responsive QA</option>
+                    <option value="Worksheet 5: Business Tools Integration">Worksheet 5: Business Tools Integration</option>
+                    <option value="Final Project: Live Business Website">Final Project: Live Business Website</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="asgUrl" id="lblAsgUrl">ลิงก์ผลงาน (GitHub Pages / Google Drive / URL) *</label>
+                  <input type="url" id="asgUrl" required />
+                </div>
+                <div class="form-group">
+                  <label for="asgDesc" id="lblAsgDesc">คำอธิบายผลงาน / จุดเด่น</label>
+                  <textarea id="asgDesc" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;" id="btnAsgSubmit">ส่งงานเข้า Google Sheet อัตโนมัติ</button>
+                <div class="hub-feedback" id="assignmentFormFb"></div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Right: Local Submission Log -->
+          <div class="card">
+            <div class="hub-card-top" style="margin-bottom:16px;">
+              <h3 id="portalHistoryTitle" style="margin:0;">ประวัติการบันทึกข้อมูลของคุณ</h3>
+              <button type="button" class="btn btn-secondary btn-sm" id="portalExportCsvBtn" onclick="exportPortalCsv()">ดาวน์โหลด CSV</button>
+            </div>
+            <div class="portal-history-list" id="portalHistoryList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
          AI Tools & Tech Stack
          ========================================= -->
     <section id="tools">
@@ -854,6 +1019,7 @@
           <a href="#outcomes" data-i18n="navOutcomes">สิ่งที่จะได้เรียนรู้</a>
           <a href="#syllabus" data-i18n="navSyllabus">เนื้อหาหลักสูตร</a>
           <a href="#learning-hub" data-i18n="navHub">แบบฝึกหัด & ทดสอบ</a>
+          <a href="#student-portal" data-i18n="navPortal">ระบบนักศึกษา</a>
           <a href="#projects" data-i18n="navProjects">โปรเจกต์ตัวอย่าง</a>
           <a href="#faq" data-i18n="navFaq">FAQ</a>
         </div>
@@ -1004,7 +1170,29 @@
     </form>
   </aside>
 
+  <!-- =========================================
+       Modal: Google Apps Script Web App URL Setup
+       ========================================= -->
+  <div class="modal-backdrop" id="sheetConfigModal" role="dialog" aria-modal="true" aria-labelledby="cfgModalTitle">
+    <div class="modal-dialog">
+      <button class="modal-close" onclick="closeModal('sheetConfigModal')" aria-label="Close">✕</button>
+      <span class="section-tag" style="margin-bottom:10px;">Google Sheets Sync</span>
+      <h3 id="cfgModalTitle" style="font-size:1.3rem; margin-bottom:8px;">ตั้งค่าการเชื่อมต่อ Google Sheet อัตโนมัติ</h3>
+      <p id="cfgModalDesc" style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:16px;"></p>
+
+      <form id="gasConfigForm">
+        <div class="form-group">
+          <label for="gasUrlInput" id="cfgUrlLabel">Google Apps Script Web App URL (/exec)</label>
+          <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/...../exec" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="cfgSaveBtn">บันทึกการตั้งค่า</button>
+        <div class="hub-feedback" id="gasConfigFeedback"></div>
+      </form>
+    </div>
+  </div>
+
   <script src="script.js"></script>
   <script src="learning-hub.js"></script>
+  <script src="student-portal.js"></script>
 </body>
 </html>
