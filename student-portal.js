@@ -10,7 +10,7 @@ const TARGET_SHEET_URL = `https://docs.google.com/spreadsheets/d/${TARGET_SHEET_
  * วาง Google Apps Script Web App URL (ลงท้ายด้วย /exec) ที่นี่
  * เพื่อให้นักศึกษาทุกคนส่งข้อมูลเข้า Google Sheet อัตโนมัติทันทีโดยไม่ต้องตั้งค่าเอง
  */
-const DEFAULT_GAS_WEBAPP_URL = '';
+const DEFAULT_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwnFthdRqYNHTTFMkO0hUdiHCJj1CwRunGeUpoRkC0sLB0hjJfPITInMtWzRpflqt1L/exec';
 
 const PORTAL_STORAGE_KEY = 'vibecode-student-portal-v1';
 const GAS_URL_STORAGE_KEY = 'vibecode-gas-webapp-url';
