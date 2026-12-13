@@ -196,6 +196,36 @@ function updateSheetConnectionBanner() {
 /* =========================================
    Auto-Send to Google Sheet via Apps Script
    ========================================= */
+async function postToGas(webAppUrl, payload) {
+  const bodyStr = JSON.stringify(payload);
+  try {
+    const res = await fetch(webAppUrl, {
+      method: 'POST',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: bodyStr
+    });
+    if (res.ok) {
+      const json = await res.json().catch(() => ({ status: 'success' }));
+      return json.status === 'success';
+    }
+  } catch (err) {
+    // Fallback to no-cors if browser blocks reading Apps Script redirect response
+    try {
+      await fetch(webAppUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: bodyStr
+      });
+      return true;
+    } catch (e2) {
+      return false;
+    }
+  }
+  return false;
+}
+
 async function syncRecordToSheet(payload, feedbackElId) {
   const lang = typeof currentLang !== 'undefined' ? currentLang : 'th';
   const ui = portalUI[lang];
@@ -218,17 +248,12 @@ async function syncRecordToSheet(payload, feedbackElId) {
   if (webAppUrl) {
     fb.className = 'hub-feedback show success';
     fb.textContent = ui.sendingMsg;
-    try {
-      await fetch(webAppUrl, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
+    const ok = await postToGas(webAppUrl, payload);
+    if (ok) {
       logEntry.synced = true;
       fb.className = 'hub-feedback show success';
       fb.textContent = ui.sentSuccess;
-    } catch (err) {
+    } else {
       logEntry.synced = false;
       fb.className = 'hub-feedback show error';
       fb.textContent = ui.savedLocalOnly;
@@ -243,6 +268,25 @@ async function syncRecordToSheet(payload, feedbackElId) {
   savePortalState();
   prefillStudentProfile();
   renderPortalHistory();
+}
+
+async function syncPendingLocalLogs() {
+  const webAppUrl = getGasWebAppUrl();
+  if (!webAppUrl || !portalState.logs.length) return;
+  let changed = false;
+  for (const item of portalState.logs) {
+    if (!item.synced && item.type) {
+      const ok = await postToGas(webAppUrl, item);
+      if (ok) {
+        item.synced = true;
+        changed = true;
+      }
+    }
+  }
+  if (changed) {
+    savePortalState();
+    renderPortalHistory();
+  }
 }
 
 /* =========================================
@@ -455,3 +499,4 @@ function renderStudentPortal() {
 
 // Initialize on load
 renderStudentPortal();
+syncPendingLocalLogs();
