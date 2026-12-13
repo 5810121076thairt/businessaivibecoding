@@ -31,6 +31,10 @@ const SHEET_CONFIG = {
   chatbot: {
     name: 'ChatbotLogs',
     headers: ['Timestamp', 'Language', 'Student ID', 'Question', 'Answer', 'Status']
+  },
+  activity: {
+    name: 'ActivityLogs',
+    headers: ['Timestamp', 'Session ID', 'Student ID', 'Action', 'Detail', 'Page Context']
   }
 };
 
@@ -97,6 +101,15 @@ function doPost(e) {
         data.answer || '',
         data.matched ? 'Answered' : 'OutOfScope'
       ]);
+    } else if (type === 'activity') {
+      sheet.appendRow([
+        now,
+        data.sessionId || '',
+        data.studentId || '',
+        data.action || '',
+        data.detail || '',
+        data.context || ''
+      ]);
     }
 
     return ContentService
@@ -138,7 +151,8 @@ function doGet(e) {
           students: readSheetRows(ss, 'Students'),
           attendance: readSheetRows(ss, 'Attendance'),
           assignments: readSheetRows(ss, 'Assignments'),
-          chatbot: readSheetRows(ss, 'ChatbotLogs')
+          chatbot: readSheetRows(ss, 'ChatbotLogs'),
+          activity: readSheetRows(ss, 'ActivityLogs')
         }))
         .setMimeType(ContentService.MimeType.JSON);
     }

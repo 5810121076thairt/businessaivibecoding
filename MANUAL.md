@@ -20,6 +20,7 @@ d:\New folder\
 ├── learning-hub.js             # ระบบแบบฝึกหัด (6), ใบงาน (6), แบบทดสอบ (10 ข้อ) และ Progress Tracker
 ├── student-portal.js           # ระบบนักศึกษา (ลงทะเบียน, เช็คชื่อ, ส่งงาน) เชื่อมต่อ Google Sheet อัตโนมัติ
 ├── admin-report.js             # ระบบ Admin รายงานผลการลงทะเบียน (รหัสผ่าน Admin1234)
+├── activity-logger.js          # ระบบเก็บ Logfile ทุกกิจกรรม/การเลือกบนเว็บไซต์ + ส่งออกไฟล์ .log
 ├── MANUAL.md                   # คู่มือการใช้งานและบันทึกการเปลี่ยนแปลง (ไฟล์นี้)
 ├── google-apps-script/
 │   └── Code.gs                 # สคริปต์ฝั่ง Google Apps Script สำหรับรับ-ส่งข้อมูล Google Sheet
@@ -74,10 +75,15 @@ d:\New folder\
   2. นำโค้ดจาก `google-apps-script/Code.gs` ไปวางทับ → กด **Save**
   3. กด **Deploy** → **Manage deployments** → กด Edit → เลือก **New version** → กด **Deploy**
 
-### 3.6 ระบบ Admin รายงานผลการลงทะเบียน
+### 3.6 ระบบ Admin รายงานผลการลงทะเบียน และ Activity Logfile
 * กดปุ่ม **Admin** (รูปแม่กุญแจ) ที่มุมบนขวา หรือลิงก์ **Admin Report** ที่ Footer
 * **รหัสผ่านเริ่มต้น:** `Admin1234` *(สามารถเปลี่ยนได้ที่ตัวแปร `ADMIN_PASSCODE` บรรทัดที่ 6 ในไฟล์ `admin-report.js`)*
-* แสดงยอดสรุปและตารางแยก 3 แท็บ (**รายชื่อลงทะเบียน**, **รายงานเช็คชื่อ**, **รายงานส่งงาน**), ช่องค้นหาข้อมูล, ปุ่มรีเฟรชข้อมูลสดจาก Google Sheet และปุ่ม **ส่งออก CSV** (รองรับภาษาไทยใน Excel)
+* แสดงยอดสรุปและตารางแยก 5 แท็บ (**รายชื่อลงทะเบียน**, **รายงานเช็คชื่อ**, **รายงานส่งงาน**, **ประวัติแชตบอต**, **Logfile กิจกรรม**), ช่องค้นหาข้อมูล, ปุ่มรีเฟรชข้อมูลสดจาก Google Sheet, ปุ่ม **ดาวน์โหลด `.log`** และปุ่ม **ส่งออก CSV** (รองรับภาษาไทยใน Excel)
+
+### 3.7 ระบบเก็บ Logfile ทุกกิจกรรมบนเว็บไซต์ (`activity-logger.js`)
+* บันทึกทุกเหตุการณ์อัตโนมัติ: การเปิดหน้าเว็บ, การเปลี่ยน Template/ขนาดตัวอักษร/โหมด/ภาษา, การเลือกแท็บต่างๆ, การเปิด Accordion, การเลือกคำตอบแบบฝึกหัด/แบบทดสอบ, การเปิด Modal/QR Code, การกดลิงก์ และทุกการส่งฟอร์ม
+* เก็บทั้งในเครื่อง (`localStorage` สูงสุด 500 รายการล่าสุด) และซิงก์อัตโนมัติเข้า Google Sheet แท็บ **`ActivityLogs`**
+* สามารถดาวน์โหลดเป็นไฟล์มาตรฐาน **`.log`** (`website-activity-YYYY-MM-DD.log`) หรือ **`.csv`** ได้จากหน้า Admin ทันที
 
 ---
 
@@ -97,3 +103,4 @@ d:\New folder\
 | **v1.9** | 2026-12-13 | เพิ่มระบบ Admin รายงานผลการลงทะเบียน (รหัสผ่าน `Admin1234`), ดึงข้อมูลสดจาก Google Sheet และส่งออก CSV | `admin-report.js`, `google-apps-script/Code.gs`, `index.html`, `styles.css`, `script.js` |
 | **v1.10** | 2026-12-13 | สร้างไฟล์คู่มือการใช้งานและบันทึกการปรับเปลี่ยน `MANUAL.md` | `MANUAL.md` |
 | **v1.11** | 2026-12-13 | เพิ่มระบบเก็บข้อมูลคำถาม-คำตอบของ Chatbot ลง `localStorage`, ส่งออก CSV, ซิงก์เข้า Google Sheet (`ChatbotLogs`) และแสดงรายงานในหน้า Admin | `script.js`, `admin-report.js`, `index.html`, `google-apps-script/Code.gs`, `MANUAL.md` |
+| **v1.12** | 2026-12-13 | เพิ่มระบบเก็บ Logfile ทุกกิจกรรม/การเลือกบนเว็บไซต์ (`activity-logger.js`), ซิงก์เข้า Google Sheet (`ActivityLogs`), ดูและดาวน์โหลดไฟล์ `.log` / `.csv` ในหน้า Admin | `activity-logger.js`, `admin-report.js`, `index.html`, `google-apps-script/Code.gs`, `MANUAL.md` |

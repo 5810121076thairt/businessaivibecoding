@@ -1231,6 +1231,7 @@
           </div>
           <div class="admin-header-btns">
             <button type="button" class="btn btn-secondary btn-sm" id="admRefreshBtn" onclick="loadAdminReportData()">รีเฟรชข้อมูล</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="admDownloadLogBtn" onclick="downloadActivityLogFile()">ดาวน์โหลด .log</button>
             <button type="button" class="btn btn-primary btn-sm" id="admExportBtn" onclick="exportAdminCsv()">ส่งออก CSV</button>
             <button type="button" class="btn btn-secondary btn-sm" id="admLogoutBtn" onclick="adminLogout()">ออกจากระบบ</button>
           </div>
@@ -1239,7 +1240,7 @@
         <div id="adminDataSource" class="admin-source-note"></div>
 
         <!-- Summary Stats -->
-        <div class="progress-stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom:16px;">
+        <div class="progress-stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); margin-bottom:16px;">
           <div class="progress-stat-box">
             <span id="admStatStLbl">ลงทะเบียนนักศึกษา</span>
             <strong id="admCountStudents">0</strong>
@@ -1256,6 +1257,10 @@
             <span id="admStatChatLbl">ถาม-ตอบแชตบอต</span>
             <strong id="admCountChatbot">0</strong>
           </div>
+          <div class="progress-stat-box">
+            <span id="admStatActLbl">บันทึก Logfile กิจกรรม</span>
+            <strong id="admCountActivity">0</strong>
+          </div>
         </div>
 
         <!-- Report Tabs + Search -->
@@ -1265,6 +1270,7 @@
             <button type="button" class="seg-btn" data-admin-tab="attendance" id="admTabAttBtn" onclick="switchAdminTab('attendance')">รายงานเช็คชื่อ</button>
             <button type="button" class="seg-btn" data-admin-tab="assignments" id="admTabAsgBtn" onclick="switchAdminTab('assignments')">รายงานส่งงาน</button>
             <button type="button" class="seg-btn" data-admin-tab="chatbot" id="admTabChatBtn" onclick="switchAdminTab('chatbot')">ประวัติแชตบอต</button>
+            <button type="button" class="seg-btn" data-admin-tab="activity" id="admTabActBtn" onclick="switchAdminTab('activity')">Logfile กิจกรรม</button>
           </div>
           <input type="search" id="adminSearchInput" class="admin-search" placeholder="ค้นหา..." />
         </div>
@@ -1283,6 +1289,7 @@
   <script src="script.js?v=3"></script>
   <script src="learning-hub.js?v=2"></script>
   <script src="student-portal.js?v=2"></script>
-  <script src="admin-report.js?v=2"></script>
+  <script src="admin-report.js?v=3"></script>
+  <script src="activity-logger.js?v=1"></script>
 </body>
 </html>

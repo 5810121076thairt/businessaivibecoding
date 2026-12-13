@@ -11,7 +11,8 @@ let adminReportData = {
   students: [],
   attendance: [],
   assignments: [],
-  chatbot: []
+  chatbot: [],
+  activity: []
 };
 
 const adminUI = {
@@ -29,13 +30,16 @@ const adminUI = {
     statAttendance: 'เช็คชื่อเข้าเรียน',
     statAssignments: 'ส่งงาน / โปรเจกต์',
     statChatbot: 'ถาม-ตอบแชตบอต',
+    statActivity: 'บันทึก Logfile กิจกรรม',
     tabStudents: 'รายชื่อลงทะเบียน',
     tabAttendance: 'รายงานเช็คชื่อ',
     tabAssignments: 'รายงานส่งงาน',
     tabChatbot: 'ประวัติแชตบอต',
-    searchPh: 'ค้นหา รหัสนักศึกษา, ชื่อ, คำถาม...',
+    tabActivity: 'Logfile กิจกรรม',
+    searchPh: 'ค้นหา รหัสนักศึกษา, ชื่อ, คำถาม, กิจกรรม...',
     refreshBtn: 'รีเฟรชข้อมูล',
     exportBtn: 'ส่งออก CSV',
+    downloadLogBtn: 'ดาวน์โหลด .log',
     logoutBtn: 'ออกจากระบบ',
     loadingText: 'กำลังดึงข้อมูลล่าสุดจาก Google Sheet...',
     sourceSheet: 'แหล่งข้อมูล: Google Sheet สด (Real-time)',
@@ -45,7 +49,8 @@ const adminUI = {
       students: ['วัน-เวลา', 'รหัสนักศึกษา', 'ชื่อ - นามสกุล', 'หมู่เรียน/สาขา', 'อีเมล', 'ติดต่อ'],
       attendance: ['วัน-เวลา', 'รหัสนักศึกษา', 'ชื่อ - นามสกุล', 'ครั้งที่เรียน', 'สถานะ', 'หมายเหตุ'],
       assignments: ['วัน-เวลา', 'รหัสนักศึกษา', 'ชื่อ - นามสกุล', 'ชื่องาน', 'ลิงก์ผลงาน', 'รายละเอียด'],
-      chatbot: ['วัน-เวลา', 'ภาษา', 'รหัสนักศึกษา', 'คำถาม', 'คำตอบ', 'สถานะ']
+      chatbot: ['วัน-เวลา', 'ภาษา', 'รหัสนักศึกษา', 'คำถาม', 'คำตอบ', 'สถานะ'],
+      activity: ['วัน-เวลา', 'Session', 'รหัสนักศึกษา', 'กิจกรรม (Action)', 'รายละเอียด', 'บริบทหน้าเว็บ']
     }
   },
   en: {
@@ -62,13 +67,16 @@ const adminUI = {
     statAttendance: 'Attendance Logs',
     statAssignments: 'Assignments Submitted',
     statChatbot: 'Chatbot Q&A Logs',
+    statActivity: 'Activity Logfile',
     tabStudents: 'Registrations',
     tabAttendance: 'Attendance',
     tabAssignments: 'Assignments',
     tabChatbot: 'Chatbot Q&A',
-    searchPh: 'Search by Student ID, Name, Question...',
+    tabActivity: 'Activity Log',
+    searchPh: 'Search by Student ID, Name, Action...',
     refreshBtn: 'Refresh',
     exportBtn: 'Export CSV',
+    downloadLogBtn: 'Download .log',
     logoutBtn: 'Logout',
     loadingText: 'Fetching live records from Google Sheet...',
     sourceSheet: 'Source: Live Google Sheet',
@@ -78,7 +86,8 @@ const adminUI = {
       students: ['Timestamp', 'Student ID', 'Full Name', 'Section / Major', 'Email', 'Contact'],
       attendance: ['Timestamp', 'Student ID', 'Full Name', 'Session', 'Status', 'Note'],
       assignments: ['Timestamp', 'Student ID', 'Full Name', 'Assignment', 'Submission URL', 'Description'],
-      chatbot: ['Timestamp', 'Lang', 'Student ID', 'Question', 'Answer', 'Status']
+      chatbot: ['Timestamp', 'Lang', 'Student ID', 'Question', 'Answer', 'Status'],
+      activity: ['Timestamp', 'Session', 'Student ID', 'Action', 'Detail', 'Context']
     }
   }
 };
@@ -134,11 +143,15 @@ function switchAdminTab(tab) {
 function collectLocalFallbackData() {
   const logs = (typeof portalState !== 'undefined' && portalState.logs) ? portalState.logs : [];
   const cLogs = (typeof chatLogs !== 'undefined' && Array.isArray(chatLogs)) ? chatLogs : [];
+  const aLogs = (typeof activityLogs !== 'undefined' && Array.isArray(activityLogs)) ? activityLogs : [];
   const students = [];
   const attendance = [];
   const assignments = [];
   const chatbot = cLogs.map(c => [
     c.timestamp, c.language, c.studentId || '-', c.question, c.answer, c.matched ? 'Answered' : 'OutOfScope'
+  ]);
+  const activity = aLogs.map(a => [
+    a.timestamp, a.sessionId, a.studentId || '-', a.action, a.detail, a.context
   ]);
 
   logs.forEach(item => {
@@ -151,7 +164,7 @@ function collectLocalFallbackData() {
     }
   });
 
-  return { source: 'local', students, attendance, assignments, chatbot };
+  return { source: 'local', students, attendance, assignments, chatbot, activity };
 }
 
 async function loadAdminReportData() {
@@ -170,12 +183,16 @@ async function loadAdminReportData() {
           const localCLogs = (typeof chatLogs !== 'undefined' && Array.isArray(chatLogs))
             ? chatLogs.map(c => [c.timestamp, c.language, c.studentId || '-', c.question, c.answer, c.matched ? 'Answered' : 'OutOfScope'])
             : [];
+          const localALogs = (typeof activityLogs !== 'undefined' && Array.isArray(activityLogs))
+            ? activityLogs.map(a => [a.timestamp, a.sessionId, a.studentId || '-', a.action, a.detail, a.context])
+            : [];
           adminReportData = {
             source: 'sheet',
             students: json.students || [],
             attendance: json.attendance || [],
             assignments: json.assignments || [],
-            chatbot: Array.isArray(json.chatbot) ? json.chatbot : localCLogs
+            chatbot: Array.isArray(json.chatbot) ? json.chatbot : localCLogs,
+            activity: Array.isArray(json.activity) ? json.activity : localALogs
           };
           updateAdminDashboard();
           return;
@@ -199,6 +216,8 @@ function updateAdminDashboard() {
   document.getElementById('admCountAssignments').textContent = adminReportData.assignments.length;
   const cEl = document.getElementById('admCountChatbot');
   if (cEl) cEl.textContent = (adminReportData.chatbot || []).length;
+  const aEl = document.getElementById('admCountActivity');
+  if (aEl) aEl.textContent = (adminReportData.activity || []).length;
 
   const srcEl = document.getElementById('adminDataSource');
   if (srcEl) {
@@ -290,12 +309,15 @@ function renderAdminUI() {
     admStatAttLbl: ui.statAttendance,
     admStatAsgLbl: ui.statAssignments,
     admStatChatLbl: ui.statChatbot,
+    admStatActLbl: ui.statActivity,
     admTabStBtn: ui.tabStudents,
     admTabAttBtn: ui.tabAttendance,
     admTabAsgBtn: ui.tabAssignments,
     admTabChatBtn: ui.tabChatbot,
+    admTabActBtn: ui.tabActivity,
     admRefreshBtn: ui.refreshBtn,
     admExportBtn: ui.exportBtn,
+    admDownloadLogBtn: ui.downloadLogBtn,
     admLogoutBtn: ui.logoutBtn
   };
 
