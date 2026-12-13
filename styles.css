@@ -2601,3 +2601,163 @@ footer {
   font-size: 0.75rem;
   margin-left: auto;
 }
+
+/* =========================================
+   19. AI Tutor Section (Google Gemini)
+   ========================================= */
+.tutor-shell {
+  background: var(--bg-card-solid);
+  border: var(--card-border-width) solid var(--border-hover);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg), var(--glow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.tutor-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: var(--accent-soft);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.tutor-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+}
+
+.tutor-topbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tutor-select {
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-card-solid);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.82rem;
+  outline: none;
+}
+
+.tutor-messages {
+  height: 400px;
+  overflow-y: auto;
+  padding: 20px;
+  background: var(--bg-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tutor-msg {
+  max-width: 82%;
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  font-size: 0.94rem;
+  line-height: 1.65;
+  word-wrap: break-word;
+}
+
+.tutor-msg.model {
+  align-self: flex-start;
+  background: var(--bg-card-solid);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-bottom-left-radius: 4px;
+}
+
+.tutor-msg.user {
+  align-self: flex-end;
+  background: var(--accent-1);
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.tutor-msg.thinking {
+  opacity: 0.78;
+  font-style: italic;
+}
+
+.tutor-msg.error {
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #f87171;
+}
+
+[data-theme="light"] .tutor-msg.error {
+  color: #b91c1c;
+}
+
+.tutor-code {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  font-family: 'Consolas', monospace;
+  font-size: 0.86em;
+}
+
+.tutor-pre {
+  margin: 10px 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: #0b1120;
+  color: #e2e8f0;
+  overflow-x: auto;
+  font-family: 'Consolas', monospace;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.tutor-starters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-card-solid);
+}
+
+.tutor-input-bar {
+  display: flex;
+  gap: 10px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-card-solid);
+}
+
+.tutor-input-bar input {
+  flex: 1;
+  padding: 12px 15px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.tutor-input-bar input:focus {
+  border-color: var(--accent-1);
+}
+
+@media (max-width: 600px) {
+  .tutor-msg {
+    max-width: 94%;
+  }
+
+  .tutor-input-bar {
+    flex-direction: column;
+  }
+}

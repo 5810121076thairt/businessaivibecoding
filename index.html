@@ -85,6 +85,7 @@
           <li><a href="#outcomes" data-i18n="navOutcomes">สิ่งที่จะได้เรียนรู้</a></li>
           <li><a href="#syllabus" data-i18n="navSyllabus">เนื้อหาหลักสูตร</a></li>
           <li><a href="#learning-hub" data-i18n="navHub">แบบฝึกหัด & ทดสอบ</a></li>
+          <li><a href="#tutor" data-i18n="navTutor">Tutor</a></li>
           <li><a href="#student-portal" data-i18n="navPortal">ระบบนักศึกษา</a></li>
           <li><a href="#activity-log" data-i18n="navLog">Logfile</a></li>
           <li><a href="#tools" data-i18n="navTools">เครื่องมือ AI</a></li>
@@ -118,6 +119,7 @@
         <a href="#outcomes" onclick="closeMobileMenu()" data-i18n="navOutcomes">สิ่งที่จะได้เรียนรู้</a>
         <a href="#syllabus" onclick="closeMobileMenu()" data-i18n="navSyllabus">เนื้อหาหลักสูตร</a>
         <a href="#learning-hub" onclick="closeMobileMenu()" data-i18n="navHub">แบบฝึกหัด & ทดสอบ</a>
+        <a href="#tutor" onclick="closeMobileMenu()" data-i18n="navTutor">Tutor</a>
         <a href="#student-portal" onclick="closeMobileMenu()" data-i18n="navPortal">ระบบนักศึกษา</a>
         <a href="#activity-log" onclick="closeMobileMenu()" data-i18n="navLog">Logfile กิจกรรม</a>
         <a href="#tools" onclick="closeMobileMenu()" data-i18n="navTools">เครื่องมือ AI</a>
@@ -565,6 +567,49 @@
 
         <div class="hub-pane" id="hubPane-quiz">
           <div id="hubQuizContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         AI Tutor Section (Google Gemini Latest Free Model)
+         ========================================= -->
+    <section id="tutor">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">AI Tutor • Google Gemini</span>
+          <h2 class="section-title" data-i18n-html="tutorSecTitle">ผู้ช่วยสอน <span class="gradient-text">AI Tutor</span> ถามตอบได้ทุกเรื่อง</h2>
+          <p class="section-subtitle" data-i18n="tutorSecSubtitle">
+            ขับเคลื่อนด้วย Google Gemini รุ่นฟรีล่าสุด (gemini-flash-latest) พร้อมตอบคำถามทุกเรื่อง ทั้งเนื้อหารายวิชา การเขียนโค้ด ธุรกิจ การตลาด และความรู้ทั่วไป
+          </p>
+        </div>
+
+        <div class="tutor-shell reveal">
+          <div class="tutor-topbar">
+            <div class="tutor-topbar-left">
+              <span class="pulse-dot"></span>
+              <strong id="tutorStatusText">พร้อมให้คำปรึกษาทุกเรื่อง • Google Gemini (Free Model)</strong>
+            </div>
+            <div class="tutor-topbar-right">
+              <label for="tutorModelSelect" id="tutorModelLbl" class="utility-label">โมเดล:</label>
+              <select id="tutorModelSelect" class="tutor-select">
+                <option value="gemini-flash-latest">Gemini Flash Latest (Free)</option>
+                <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+                <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite (Fast)</option>
+              </select>
+              <button type="button" class="btn btn-secondary btn-sm" id="tutorKeyBtn" onclick="configureTutorKey()">ตั้งค่า API Key</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="tutorClearBtn" onclick="resetTutorChat()">เริ่มสนทนาใหม่</button>
+            </div>
+          </div>
+
+          <div class="tutor-messages" id="tutorMessages"></div>
+
+          <div class="tutor-starters" id="tutorStarters"></div>
+
+          <form class="tutor-input-bar" id="tutorForm">
+            <input type="text" id="tutorInput" placeholder="พิมพ์คำถามอะไรก็ได้..." autocomplete="off" required />
+            <button type="submit" class="btn btn-primary" id="tutorSendBtn">ส่งคำถาม</button>
+          </form>
         </div>
       </div>
     </section>
@@ -1060,6 +1105,7 @@
           <a href="#outcomes" data-i18n="navOutcomes">สิ่งที่จะได้เรียนรู้</a>
           <a href="#syllabus" data-i18n="navSyllabus">เนื้อหาหลักสูตร</a>
           <a href="#learning-hub" data-i18n="navHub">แบบฝึกหัด & ทดสอบ</a>
+          <a href="#tutor" data-i18n="navTutor">Tutor</a>
           <a href="#student-portal" data-i18n="navPortal">ระบบนักศึกษา</a>
           <a href="#activity-log" data-i18n="navLog">Logfile</a>
           <a href="#projects" data-i18n="navProjects">โปรเจกต์ตัวอย่าง</a>
@@ -1322,10 +1368,11 @@
     </div>
   </div>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
   <script src="learning-hub.js?v=2"></script>
   <script src="student-portal.js?v=2"></script>
   <script src="admin-report.js?v=3"></script>
   <script src="activity-logger.js?v=2"></script>
+  <script src="tutor.js?v=1"></script>
 </body>
 </html>

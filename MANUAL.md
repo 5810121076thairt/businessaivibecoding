@@ -21,6 +21,7 @@ d:\New folder\
 ├── student-portal.js           # ระบบนักศึกษา (ลงทะเบียน, เช็คชื่อ, ส่งงาน) เชื่อมต่อ Google Sheet อัตโนมัติ
 ├── admin-report.js             # ระบบ Admin รายงานผลการลงทะเบียน (รหัสผ่าน Admin1234)
 ├── activity-logger.js          # ระบบเก็บ Logfile ทุกกิจกรรม/การเลือกบนเว็บไซต์ + ส่งออกไฟล์ .log
+├── tutor.js                    # เมนู AI Tutor เชื่อมต่อ Google Gemini API (gemini-flash-latest) ถามตอบทุกเรื่อง
 ├── MANUAL.md                   # คู่มือการใช้งานและบันทึกการเปลี่ยนแปลง (ไฟล์นี้)
 ├── google-apps-script/
 │   └── Code.gs                 # สคริปต์ฝั่ง Google Apps Script สำหรับรับ-ส่งข้อมูล Google Sheet
@@ -86,6 +87,12 @@ d:\New folder\
 * เก็บทั้งในเครื่อง (`localStorage` สูงสุด 500 รายการล่าสุด) และซิงก์อัตโนมัติเข้า Google Sheet แท็บ **`ActivityLogs`**
 * สามารถค้นหา และดาวน์โหลดเป็นไฟล์มาตรฐาน **`.log`** (`website-activity-YYYY-MM-DD.log`) หรือ **`.csv`** ได้ทั้งจากหน้าเว็บหลักและจากหน้า Admin ทันที
 
+### 3.8 เมนู AI Tutor — ถามตอบทุกเรื่องด้วย Google Gemini (`tutor.js`)
+* เข้าถึงได้จากเมนู **`Tutor`** บนแถบเมนูหลัก (`#tutor`)
+* ใช้ Google Gemini Free Model ล่าสุด (**`gemini-flash-latest`**) และสามารถสลับเป็น `gemini-2.5-flash` หรือ `gemini-2.5-flash-lite` ได้จากดรอปดาวน์ด้านบน
+* รองรับการถาม-ตอบ **ทุกเรื่อง** พร้อมจำบริบทบทสนทนาต่อเนื่อง (Multi-turn), แสดงผล Markdown/โค้ด และมีปุ่ม **ตั้งค่า API Key** สำหรับเปลี่ยนคีย์ในอนาคต
+* **คำแนะนำความปลอดภัย:** เนื่องจากเว็บไซต์โฮสต์แบบสาธารณะบน GitHub Pages แนะนำให้จำกัดสิทธิ์ HTTP Referrer ของ API Key ใน Google Cloud Console ให้ใช้งานได้เฉพาะ `https://5810121076thairt.github.io/*` ครับ
+
 ---
 
 ## 4. บันทึกการปรับเปลี่ยน (Changelog)
@@ -106,3 +113,4 @@ d:\New folder\
 | **v1.11** | 2026-12-13 | เพิ่มระบบเก็บข้อมูลคำถาม-คำตอบของ Chatbot ลง `localStorage`, ส่งออก CSV, ซิงก์เข้า Google Sheet (`ChatbotLogs`) และแสดงรายงานในหน้า Admin | `script.js`, `admin-report.js`, `index.html`, `google-apps-script/Code.gs`, `MANUAL.md` |
 | **v1.12** | 2026-12-13 | เพิ่มระบบเก็บ Logfile ทุกกิจกรรม/การเลือกบนเว็บไซต์ (`activity-logger.js`), ซิงก์เข้า Google Sheet (`ActivityLogs`), ดูและดาวน์โหลดไฟล์ `.log` / `.csv` ในหน้า Admin | `activity-logger.js`, `admin-report.js`, `index.html`, `google-apps-script/Code.gs`, `MANUAL.md` |
 | **v1.13** | 2026-12-13 | เพิ่มส่วนแสดงผล **Live Activity Logfile Viewer (`#activity-log`)** บนหน้าเว็บไซต์หลักพร้อมเมนูลัด ช่องค้นหา และปุ่มดาวน์โหลด `.log` / `.csv` แบบเรียลไทม์ | `index.html`, `styles.css`, `activity-logger.js`, `script.js`, `MANUAL.md` |
+| **v1.14** | 2026-12-13 | เพิ่มเมนู **Tutor (`#tutor`)** เชื่อมต่อ Google Gemini API (`gemini-flash-latest`) สำหรับถาม-ตอบทุกเรื่องแบบต่อเนื่อง พร้อมตัวเลือกโมเดลฟรีและอัปเดตคู่มือ | `tutor.js`, `index.html`, `styles.css`, `script.js`, `MANUAL.md` |

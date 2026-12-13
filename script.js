@@ -21,6 +21,7 @@ const translations = {
     navOutcomes: 'สิ่งที่จะได้เรียนรู้',
     navSyllabus: 'เนื้อหาหลักสูตร',
     navHub: 'แบบฝึกหัด & ทดสอบ',
+    navTutor: 'Tutor',
     navPortal: 'ระบบนักศึกษา',
     navLog: 'Logfile',
     navTools: 'เครื่องมือ AI',
@@ -222,7 +223,9 @@ const translations = {
     portalTitle: 'ระบบ <span class="gradient-text">นักศึกษา เช็คชื่อ และส่งงาน</span>',
     portalSubtitle: 'บันทึกข้อมูลนักศึกษา เช็คชื่อเข้าเรียน และส่งลิงก์ผลงานเข้าสู่ Google Sheet อัตโนมัติ (Sheet ID: 1SwMaon-AgXCm2_MRW1JQSAHWzB9Y3UjJQp0udDUaFjQ)',
     logSecTitle: 'ระบบ <span class="gradient-text">เก็บ Logfile ทุกกิจกรรมบนเว็บไซต์</span>',
-    logSecSubtitle: 'บันทึกทุกการคลิก การเลือกเมนู เปลี่ยน Template ปรับขนาดตัวอักษร โหมด ภาษา แบบฝึกหัด แชตบอต และการส่งฟอร์มแบบเรียลไทม์ พร้อมดาวน์โหลดเป็นไฟล์ .log / .csv'
+    logSecSubtitle: 'บันทึกทุกการคลิก การเลือกเมนู เปลี่ยน Template ปรับขนาดตัวอักษร โหมด ภาษา แบบฝึกหัด แชตบอต และการส่งฟอร์มแบบเรียลไทม์ พร้อมดาวน์โหลดเป็นไฟล์ .log / .csv',
+    tutorSecTitle: 'ผู้ช่วยสอน <span class="gradient-text">AI Tutor</span> ถามตอบได้ทุกเรื่อง',
+    tutorSecSubtitle: 'ขับเคลื่อนด้วย Google Gemini รุ่นฟรีล่าสุด (gemini-flash-latest) พร้อมตอบคำถามทุกเรื่อง ทั้งเนื้อหารายวิชา การเขียนโค้ด ธุรกิจ การตลาด และความรู้ทั่วไป'
   },
 
   en: {
@@ -244,6 +247,7 @@ const translations = {
     navOutcomes: 'Outcomes',
     navSyllabus: 'Syllabus',
     navHub: 'Practice & Quiz',
+    navTutor: 'Tutor',
     navPortal: 'Student Portal',
     navLog: 'Logfile',
     navTools: 'AI Tools',
@@ -445,7 +449,9 @@ const translations = {
     portalTitle: 'Student <span class="gradient-text">Info, Attendance & Submissions</span>',
     portalSubtitle: 'Automatically log student registration, class attendance, and assignment links to Google Sheet (ID: 1SwMaon-AgXCm2_MRW1JQSAHWzB9Y3UjJQp0udDUaFjQ).',
     logSecTitle: 'Real-Time <span class="gradient-text">Website Activity Logfile</span>',
-    logSecSubtitle: 'Automatically records every click, menu selection, template/theme/font/language change, exercise, chatbot query, and form submission—downloadable as .log or .csv.'
+    logSecSubtitle: 'Automatically records every click, menu selection, template/theme/font/language change, exercise, chatbot query, and form submission—downloadable as .log or .csv.',
+    tutorSecTitle: 'AI <span class="gradient-text">Tutor</span> — Ask Anything',
+    tutorSecSubtitle: 'Powered by Google Gemini latest free model (gemini-flash-latest) to answer questions on any topic—course lessons, coding, business, marketing, and general knowledge.'
   }
 };
 
@@ -727,6 +733,7 @@ function setLanguage(lang) {
   if (typeof renderStudentPortal === 'function') renderStudentPortal();
   if (typeof renderAdminUI === 'function') renderAdminUI();
   if (typeof renderLiveLogViewer === 'function') renderLiveLogViewer();
+  if (typeof renderTutorUI === 'function') renderTutorUI();
   requestAnimationFrame(recalcOpenAccordions);
 }
 
