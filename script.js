@@ -24,6 +24,7 @@ const translations = {
     navTools: 'เครื่องมือ AI',
     navProjects: 'โปรเจกต์ตัวอย่าง',
     navFaq: 'FAQ',
+    navQrBtn: 'QR สแกน',
     navCta: 'ลงทะเบียน / สอบถาม',
 
     /* Hero */
@@ -32,6 +33,9 @@ const translations = {
     heroDesc: 'เปลี่ยนไอเดียธุรกิจให้กลายเป็นเว็บไซต์ที่สวยงาม น่าเชื่อถือ และใช้งานได้จริงอย่างรวดเร็ว ด้วยแนวคิด <strong>Vibe Coding</strong> — สื่อสาร กำกับ และปรับแต่งงานร่วมกับ AI โดยไม่ต้องเริ่มเขียนโค้ดจากศูนย์',
     heroCta1: 'สำรวจแผนการเรียน',
     heroCta2: 'ดูตัวอย่างโปรเจกต์',
+    heroQrTitle: 'สแกน QR Code เข้าสู่เว็บไซต์เรียน',
+    heroQrSub: 'เปิดกล้องมือถือสแกนเพื่อเข้าเรียนและทำแบบฝึกหัดได้ทันที',
+    heroQrZoomBtn: 'ขยายใหญ่ (หน้าห้อง)',
     stat1Title: '6 Modules',
     stat1Desc: 'ครบตั้งแต่ไอเดียถึง Deploy จริง',
     stat2Title: '100% ปฏิบัติ',
@@ -236,6 +240,7 @@ const translations = {
     navTools: 'AI Tools',
     navProjects: 'Projects',
     navFaq: 'FAQ',
+    navQrBtn: 'Scan QR',
     navCta: 'Register / Inquire',
 
     /* Hero */
@@ -244,6 +249,9 @@ const translations = {
     heroDesc: 'Turn your business ideas into polished, credible, and live websites faster than ever using <strong>Vibe Coding</strong> — guide, iterate, and ship with AI without coding from scratch.',
     heroCta1: 'Explore Syllabus',
     heroCta2: 'View Projects',
+    heroQrTitle: 'Scan QR Code to Open Course Site',
+    heroQrSub: 'Point your phone camera to access lessons, exercises, and quiz',
+    heroQrZoomBtn: 'Enlarge (Classroom)',
     stat1Title: '6 Modules',
     stat1Desc: 'From idea to live deployment',
     stat2Title: '100% Hands-on',
@@ -790,9 +798,13 @@ function closeModal(id) {
   document.getElementById(id).classList.remove('open');
 }
 
-function copyWebsiteUrl() {
+function openQrModal() {
+  document.getElementById('qrModal').classList.add('open');
+}
+
+function copyWebsiteUrl(btnId = 'copyUrlBtn') {
   const siteUrl = 'https://5810121076thairt.github.io/businessaivibecoding/';
-  const btn = document.getElementById('copyUrlBtn');
+  const btn = document.getElementById(btnId);
   const dict = translations[currentLang];
 
   const onCopied = () => {

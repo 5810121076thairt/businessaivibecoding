@@ -709,7 +709,101 @@ section {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-  margin-bottom: 38px;
+  margin-bottom: 24px;
+}
+
+/* Above-the-Fold Hero QR Strip */
+.hero-qr-strip {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 16px;
+  margin-bottom: 28px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: var(--card-border-width) solid var(--border-hover);
+  box-shadow: var(--shadow-sm), var(--glow);
+  max-width: 560px;
+}
+
+.hero-qr-thumb {
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.hero-qr-thumb:hover {
+  transform: scale(1.04);
+}
+
+.hero-qr-thumb img {
+  display: block;
+  width: 92px;
+  height: 92px;
+  image-rendering: pixelated;
+}
+
+.hero-qr-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.hero-qr-info strong {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.hero-qr-sub {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.hero-qr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.qr-modal-dialog {
+  max-width: 440px;
+  text-align: center;
+}
+
+.qr-frame-lg {
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.qr-frame-lg img {
+  width: 260px;
+  height: 260px;
+  max-width: 100%;
+  height: auto;
+}
+
+.qr-modal-url {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+@media (max-width: 520px) {
+  .hero-qr-strip {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-qr-actions {
+    justify-content: center;
+  }
 }
 
 .hero-stats {

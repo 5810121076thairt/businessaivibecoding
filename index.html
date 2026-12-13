@@ -85,6 +85,11 @@
         </ul>
 
         <div class="nav-actions">
+          <button class="btn btn-secondary btn-sm" onclick="openQrModal()" title="QR Code" aria-label="Show QR Code">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"></path></svg>
+            <span data-i18n="navQrBtn">QR สแกน</span>
+          </button>
+
           <button class="btn btn-primary btn-sm nav-cta-desktop" onclick="openRegisterModal()" data-i18n="navCta">
             ลงทะเบียน / สอบถาม
           </button>
@@ -144,6 +149,21 @@
               </svg>
             </a>
             <a href="#projects" class="btn btn-secondary" data-i18n="heroCta2">ดูตัวอย่างโปรเจกต์</a>
+          </div>
+
+          <!-- Above-the-Fold Classroom QR Code Strip -->
+          <div class="hero-qr-strip">
+            <button type="button" class="hero-qr-thumb" onclick="openQrModal()" title="คลิกเพื่อขยายใหญ่สำหรับฉายหน้าห้องเรียน" aria-label="Enlarge QR Code">
+              <img src="images/website-qr.png" alt="QR Code สำหรับนักเรียนสแกนเข้าสู่เว็บไซต์" width="92" height="92" />
+            </button>
+            <div class="hero-qr-info">
+              <strong data-i18n="heroQrTitle">สแกน QR Code เข้าสู่เว็บไซต์เรียน</strong>
+              <span class="hero-qr-sub" data-i18n="heroQrSub">เปิดกล้องมือถือสแกนเพื่อเข้าเรียนและทำแบบฝึกหัดได้ทันที</span>
+              <div class="hero-qr-actions">
+                <button type="button" class="btn btn-primary btn-sm" onclick="openQrModal()" data-i18n="heroQrZoomBtn">ขยายใหญ่ (หน้าห้อง)</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="heroCopyUrlBtn" onclick="copyWebsiteUrl('heroCopyUrlBtn')" data-i18n="qrCopyBtn">คัดลอกลิงก์</button>
+              </div>
+            </div>
           </div>
 
           <div class="hero-stats">
@@ -915,6 +935,28 @@
       </div>
 
       <button class="btn btn-primary btn-sm" style="width:100%;" onclick="closeModal('projectModal')" data-i18n="gotItBtn">รับทราบ</button>
+    </div>
+  </div>
+
+  <!-- =========================================
+       Modal: Classroom Fullscreen QR Code
+       ========================================= -->
+  <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-dialog qr-modal-dialog">
+      <button class="modal-close" onclick="closeModal('qrModal')" aria-label="Close">✕</button>
+      <span class="section-tag" style="margin-bottom:10px;">Classroom QR Code</span>
+      <h3 id="qrModalTitle" style="font-size:1.45rem; margin-bottom:6px;" data-i18n="heroQrTitle">สแกน QR Code เข้าสู่เว็บไซต์เรียน</h3>
+      <p style="color:var(--text-secondary); font-size:0.92rem; margin-bottom:18px;" data-i18n="heroQrSub">
+        เปิดกล้องมือถือสแกนเพื่อเข้าเรียนและทำแบบฝึกหัดได้ทันที
+      </p>
+      <div class="qr-frame qr-frame-lg">
+        <img src="images/website-qr.png" alt="QR Code ขนาดใหญ่สำหรับห้องเรียน" width="280" height="280" />
+      </div>
+      <p class="qr-modal-url">https://5810121076thairt.github.io/businessaivibecoding/</p>
+      <div class="qr-actions" style="margin-top:14px;">
+        <button type="button" class="btn btn-secondary btn-sm" id="modalCopyUrlBtn" onclick="copyWebsiteUrl('modalCopyUrlBtn')" data-i18n="qrCopyBtn">คัดลอกลิงก์</button>
+        <a href="images/website-qr.png" download="ai-vibecode-website-qr.png" class="btn btn-primary btn-sm" data-i18n="qrDownloadBtn">ดาวน์โหลด QR</a>
+      </div>
     </div>
   </div>
 
