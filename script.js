@@ -20,6 +20,7 @@ const translations = {
     navAbout: 'เกี่ยวกับวิชา',
     navOutcomes: 'สิ่งที่จะได้เรียนรู้',
     navSyllabus: 'เนื้อหาหลักสูตร',
+    navHub: 'แบบฝึกหัด & ทดสอบ',
     navTools: 'เครื่องมือ AI',
     navProjects: 'โปรเจกต์ตัวอย่าง',
     navFaq: 'FAQ',
@@ -204,7 +205,9 @@ const translations = {
     chatTitle: 'ผู้ช่วยถาม-ตอบรายวิชา',
     chatStatus: 'Offline • ข้อมูลเฉพาะในเว็บไซต์นี้',
     chatResetTitle: 'เริ่มสนทนาใหม่',
-    chatPlaceholder: 'พิมพ์คำถามเกี่ยวกับรายวิชานี้...'
+    chatPlaceholder: 'พิมพ์คำถามเกี่ยวกับรายวิชานี้...',
+    hubTitle: 'ระบบ <span class="gradient-text">แบบฝึกหัด ใบงาน และแบบทดสอบ</span>',
+    hubSubtitle: 'ฝึกปฏิบัติครบทั้ง 6 บทเรียน บันทึกใบงาน และทำแบบทดสอบวัดผล พร้อมติดตามความก้าวหน้าทั้งหมดอัตโนมัติ (บันทึกในเครื่องแบบ Offline)'
   },
 
   en: {
@@ -225,6 +228,7 @@ const translations = {
     navAbout: 'Overview',
     navOutcomes: 'Outcomes',
     navSyllabus: 'Syllabus',
+    navHub: 'Practice & Quiz',
     navTools: 'AI Tools',
     navProjects: 'Projects',
     navFaq: 'FAQ',
@@ -409,7 +413,9 @@ const translations = {
     chatTitle: 'Course Q&A Assistant',
     chatStatus: 'Offline • Website content only',
     chatResetTitle: 'Reset conversation',
-    chatPlaceholder: 'Ask a question about this course...'
+    chatPlaceholder: 'Ask a question about this course...',
+    hubTitle: 'Interactive <span class="gradient-text">Exercises, Worksheets & Quiz</span>',
+    hubSubtitle: 'Complete all 6 module exercises, save practical business worksheets, take the 10-question assessment, and track your full progress offline.'
   }
 };
 
@@ -687,6 +693,7 @@ function setLanguage(lang) {
   document.getElementById('toggleAllSyllabus').textContent = allExpanded ? dict.collapseAll : dict.expandAll;
   renderVibeSimulator();
   if (typeof renderChatQuickReplies === 'function') renderChatQuickReplies();
+  if (typeof renderLearningHub === 'function') renderLearningHub();
   requestAnimationFrame(recalcOpenAccordions);
 }
 
@@ -937,6 +944,11 @@ const chatKnowledgeBase = [
     keywords: ['ลงทะเบียน', 'สมัคร', 'ติดต่อ', 'ผู้สอน', 'รหัสวิชา', 'หน่วยกิต', 'register', 'contact', 'instructor', 'credit', 'enroll'],
     th: 'คุณสามารถกดปุ่ม "ลงทะเบียน / สอบถาม" ที่แถบเมนูด้านบน หรือส่วนท้ายของหน้าเว็บเพื่อเปิดฟอร์มติดต่อผู้สอนได้เลยครับ (ในหน้าเว็บมีพื้นที่ระบุรหัสวิชา หน่วยกิต และชื่อผู้สอนที่สามารถปรับแก้ได้ตามสถานศึกษา)',
     en: 'You can click the "Register / Inquire" button in the top navigation bar or at the bottom CTA section to open the inquiry form (course code, credits, and instructor info are displayed in the Contact section).'
+  },
+  {
+    keywords: ['แบบฝึกหัด', 'ใบงาน', 'แบบทดสอบ', 'progress', 'ความก้าวหน้า', 'quiz', 'worksheet', 'exercise', 'ฝึกปฏิบัติ'],
+    th: 'ในส่วน "แบบฝึกหัด & ทดสอบ" (Learning Hub) บนหน้าเว็บนี้ มีครบทั้ง 3 ระบบพร้อมแถบติดตามความก้าวหน้า (Progress Tracker) แบบ Offline:\n• แบบฝึกหัดรายบท 6 ข้อ (ครบทั้ง 6 Modules พร้อมเฉลยทันที)\n• ใบงานภาคปฏิบัติ 6 ใบงาน (กรอกและบันทึกงานธุรกิจจริงลงเครื่องอัตโนมัติ)\n• แบบทดสอบวัดผล 10 ข้อ (เกณฑ์ผ่าน 70% พร้อมปุ่มดาวน์โหลดสรุปผล .txt)',
+    en: 'In the "Practice & Quiz" (Learning Hub) section on this page, you get all 3 interactive tools with an offline Progress Tracker:\n• 6 Module Exercises with instant feedback\n• 6 Practical Business Worksheets saved locally\n• 10-Question Course Quiz (70% pass threshold) + Export Progress (.txt)'
   },
   {
     keywords: ['เทมเพลต', 'ขนาดตัวอักษร', 'ภาษา', 'กลางวัน', 'กลางคืน', 'โหมด', 'template', 'font size', 'theme', 'dark', 'light', 'language'],

@@ -78,6 +78,7 @@
           <li><a href="#about" data-i18n="navAbout">เกี่ยวกับวิชา</a></li>
           <li><a href="#outcomes" data-i18n="navOutcomes">สิ่งที่จะได้เรียนรู้</a></li>
           <li><a href="#syllabus" data-i18n="navSyllabus">เนื้อหาหลักสูตร</a></li>
+          <li><a href="#learning-hub" data-i18n="navHub">แบบฝึกหัด & ทดสอบ</a></li>
           <li><a href="#tools" data-i18n="navTools">เครื่องมือ AI</a></li>
           <li><a href="#projects" data-i18n="navProjects">โปรเจกต์ตัวอย่าง</a></li>
           <li><a href="#faq" data-i18n="navFaq">FAQ</a></li>
@@ -103,6 +104,7 @@
         <a href="#about" onclick="closeMobileMenu()" data-i18n="navAbout">เกี่ยวกับวิชา</a>
         <a href="#outcomes" onclick="closeMobileMenu()" data-i18n="navOutcomes">สิ่งที่จะได้เรียนรู้</a>
         <a href="#syllabus" onclick="closeMobileMenu()" data-i18n="navSyllabus">เนื้อหาหลักสูตร</a>
+        <a href="#learning-hub" onclick="closeMobileMenu()" data-i18n="navHub">แบบฝึกหัด & ทดสอบ</a>
         <a href="#tools" onclick="closeMobileMenu()" data-i18n="navTools">เครื่องมือ AI</a>
         <a href="#projects" onclick="closeMobileMenu()" data-i18n="navProjects">โปรเจกต์ตัวอย่าง</a>
         <a href="#faq" onclick="closeMobileMenu()" data-i18n="navFaq">FAQ</a>
@@ -469,6 +471,75 @@
     </section>
 
     <!-- =========================================
+         Interactive Learning Hub (Exercises, Worksheets, Quiz & Progress)
+         ========================================= -->
+    <section id="learning-hub">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Interactive Learning Hub</span>
+          <h2 class="section-title" data-i18n-html="hubTitle">ระบบ <span class="gradient-text">แบบฝึกหัด ใบงาน และแบบทดสอบ</span></h2>
+          <p class="section-subtitle" data-i18n="hubSubtitle">
+            ฝึกปฏิบัติครบทั้ง 6 บทเรียน บันทึกใบงาน และทำแบบทดสอบวัดผล พร้อมติดตามความก้าวหน้าทั้งหมดอัตโนมัติ (บันทึกในเครื่องแบบ Offline)
+          </p>
+        </div>
+
+        <!-- Progress Dashboard -->
+        <div class="progress-dashboard reveal">
+          <div class="progress-top">
+            <div class="progress-top-left">
+              <h3 id="hubOverallLabel">ความก้าวหน้าโดยรวมของรายวิชา</h3>
+            </div>
+            <div class="progress-pct-big" id="hubOverallPct">0%</div>
+          </div>
+
+          <div class="progress-bar-lg">
+            <div class="progress-fill" id="hubOverallBar" style="width: 0%;"></div>
+          </div>
+
+          <div class="progress-stats-grid">
+            <div class="progress-stat-box">
+              <span id="hubExStatLabel">แบบฝึกหัดรายบท</span>
+              <strong id="hubExStat">0 / 6</strong>
+            </div>
+            <div class="progress-stat-box">
+              <span id="hubWsStatLabel">ใบงานภาคปฏิบัติ</span>
+              <strong id="hubWsStat">0 / 6</strong>
+            </div>
+            <div class="progress-stat-box">
+              <span id="hubQzStatLabel">แบบทดสอบวัดผล</span>
+              <strong id="hubQzStat">ยังไม่ทำ</strong>
+            </div>
+          </div>
+
+          <div class="progress-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="hubExportBtn" onclick="exportProgressReport()">ดาวน์โหลดสรุปผล (.txt)</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="hubResetBtn" onclick="resetAllProgress()">รีเซ็ตความก้าวหน้า</button>
+          </div>
+        </div>
+
+        <!-- Hub Tabs -->
+        <div class="hub-tabs reveal" role="tablist">
+          <button type="button" class="hub-tab-btn active" data-hub-tab="exercises" id="hubTabExBtn" onclick="switchHubTab('exercises')">แบบฝึกหัด (6)</button>
+          <button type="button" class="hub-tab-btn" data-hub-tab="worksheets" id="hubTabWsBtn" onclick="switchHubTab('worksheets')">ใบงาน (6)</button>
+          <button type="button" class="hub-tab-btn" data-hub-tab="quiz" id="hubTabQzBtn" onclick="switchHubTab('quiz')">แบบทดสอบ (10 ข้อ)</button>
+        </div>
+
+        <!-- Tab Panes -->
+        <div class="hub-pane active" id="hubPane-exercises">
+          <div class="hub-grid" id="hubExercisesList"></div>
+        </div>
+
+        <div class="hub-pane" id="hubPane-worksheets">
+          <div class="hub-grid" id="hubWorksheetsList"></div>
+        </div>
+
+        <div class="hub-pane" id="hubPane-quiz">
+          <div id="hubQuizContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
          AI Tools & Tech Stack
          ========================================= -->
     <section id="tools">
@@ -747,6 +818,7 @@
           <a href="#about" data-i18n="navAbout">เกี่ยวกับวิชา</a>
           <a href="#outcomes" data-i18n="navOutcomes">สิ่งที่จะได้เรียนรู้</a>
           <a href="#syllabus" data-i18n="navSyllabus">เนื้อหาหลักสูตร</a>
+          <a href="#learning-hub" data-i18n="navHub">แบบฝึกหัด & ทดสอบ</a>
           <a href="#projects" data-i18n="navProjects">โปรเจกต์ตัวอย่าง</a>
           <a href="#faq" data-i18n="navFaq">FAQ</a>
         </div>
@@ -876,5 +948,6 @@
   </aside>
 
   <script src="script.js"></script>
+  <script src="learning-hub.js"></script>
 </body>
 </html>
