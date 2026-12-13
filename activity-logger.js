@@ -69,6 +69,7 @@ function logActivity(action, detail) {
   activityLogs.unshift(entry);
   if (activityLogs.length > 500) activityLogs.pop();
   saveActivityLogs();
+  renderLiveLogViewer();
 
   // Auto-sync to Google Sheet (ActivityLogs tab) in background if Web App URL exists
   if (typeof getGasWebAppUrl === 'function' && typeof postToGas === 'function') {
@@ -117,6 +118,83 @@ function downloadActivityLogFile() {
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
 }
+
+function downloadActivityCsvFile() {
+  const headers = ['Timestamp', 'SessionID', 'StudentID', 'Action', 'Detail', 'Context'];
+  const rows = activityLogs.map(a =>
+    [a.timestamp, a.sessionId, a.studentId || '-', a.action, a.detail, a.context]
+      .map(v => `"${String(v || '').replace(/"/g, '""')}"`)
+      .join(',')
+  );
+  const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `website-activity-${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function clearLocalActivityLogs() {
+  const lang = typeof currentLang !== 'undefined' ? currentLang : 'th';
+  const msg = lang === 'en' ? 'Clear all local activity logs in this browser?' : 'ต้องการล้างรายการ Logfile ที่บันทึกในเบราว์เซอร์นี้ทั้งหมดหรือไม่?';
+  if (!confirm(msg)) return;
+  activityLogs = [];
+  saveActivityLogs();
+  renderLiveLogViewer();
+}
+
+function renderLiveLogViewer() {
+  const consoleEl = document.getElementById('liveLogConsole');
+  const countEl = document.getElementById('liveLogCount');
+  const sesEl = document.getElementById('liveLogSession');
+  if (!consoleEl) return;
+
+  const lang = typeof currentLang !== 'undefined' ? currentLang : 'th';
+  const q = (document.getElementById('liveLogSearch')?.value || '').toLowerCase().trim();
+
+  if (countEl) {
+    countEl.textContent = lang === 'en'
+      ? `${activityLogs.length} Events Logged`
+      : `บันทึกแล้ว ${activityLogs.length} กิจกรรม`;
+  }
+  if (sesEl) sesEl.textContent = `Session: ${getSessionId()}`;
+
+  const btnLog = document.getElementById('liveDownloadLogBtn');
+  const btnCsv = document.getElementById('liveDownloadCsvBtn');
+  const btnClr = document.getElementById('liveClearLogBtn');
+  const searchEl = document.getElementById('liveLogSearch');
+  if (btnLog) btnLog.textContent = lang === 'en' ? 'Download .log' : 'ดาวน์โหลด .log';
+  if (btnCsv) btnCsv.textContent = lang === 'en' ? 'Download CSV' : 'ดาวน์โหลด CSV';
+  if (btnClr) btnClr.textContent = lang === 'en' ? 'Clear Logs' : 'ล้าง Log';
+  if (searchEl) searchEl.setAttribute('placeholder', lang === 'en' ? 'Search activity logs...' : 'ค้นหาใน Logfile...');
+
+  const filtered = q
+    ? activityLogs.filter(a =>
+        `${a.timestamp} ${a.action} ${a.detail} ${a.context} ${a.studentId}`.toLowerCase().includes(q)
+      )
+    : activityLogs;
+
+  if (!filtered.length) {
+    consoleEl.innerHTML = `<div class="portal-empty">${lang === 'en' ? 'No activity logged yet. Click anywhere to record!' : 'ยังไม่มีรายการ Log — ลองคลิกหรือเลือกเมนูต่างๆ เพื่อดูการบันทึกแบบเรียลไทม์'}</div>`;
+    return;
+  }
+
+  const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  consoleEl.innerHTML = filtered.slice(0, 80).map(item => `
+    <div class="log-line">
+      <span class="log-ts">[${esc(item.timestamp)}]</span>
+      <span class="log-act">${esc(item.action)}</span>
+      <span class="log-det">${esc(item.detail)}</span>
+      <span class="log-ctx">${esc(item.context)}</span>
+    </div>
+  `).join('');
+}
+
+document.getElementById('liveLogSearch')?.addEventListener('input', renderLiveLogViewer);
 
 /* =========================================
    Automatic Event Listeners (Delegated Tracking)
@@ -243,3 +321,4 @@ document.addEventListener('submit', (e) => {
 window.addEventListener('load', () => {
   logActivity('page_visit', `Opened ${window.location.pathname || '/index.html'} (${window.innerWidth}x${window.innerHeight})`);
 });
+renderLiveLogViewer();

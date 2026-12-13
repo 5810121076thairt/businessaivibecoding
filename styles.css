@@ -2523,3 +2523,81 @@ footer {
 [data-theme="light"] .admin-link {
   color: var(--accent-1);
 }
+
+/* =========================================
+   18. Live Activity Logfile Viewer Section
+   ========================================= */
+.log-viewer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.log-viewer-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.log-viewer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.log-console {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  max-height: 360px;
+  overflow-y: auto;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.log-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-color);
+  align-items: baseline;
+}
+
+.log-ts {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.log-act {
+  font-weight: 700;
+  color: var(--accent-2);
+  white-space: nowrap;
+}
+
+[data-theme="light"] .log-act {
+  color: var(--accent-1);
+}
+
+.log-det {
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.log-ctx {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  margin-left: auto;
+}

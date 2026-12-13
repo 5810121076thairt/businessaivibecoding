@@ -81,9 +81,10 @@ d:\New folder\
 * แสดงยอดสรุปและตารางแยก 5 แท็บ (**รายชื่อลงทะเบียน**, **รายงานเช็คชื่อ**, **รายงานส่งงาน**, **ประวัติแชตบอต**, **Logfile กิจกรรม**), ช่องค้นหาข้อมูล, ปุ่มรีเฟรชข้อมูลสดจาก Google Sheet, ปุ่ม **ดาวน์โหลด `.log`** และปุ่ม **ส่งออก CSV** (รองรับภาษาไทยใน Excel)
 
 ### 3.7 ระบบเก็บ Logfile ทุกกิจกรรมบนเว็บไซต์ (`activity-logger.js`)
+* แสดงหน้าต่าง **Live Activity Logfile (`#activity-log`)** บนหน้าเว็บไซต์หลัก (เข้าถึงได้จากเมนู `Logfile` ด้านบน) เพื่อให้เห็นทุกการคลิกและการเลือกบันทึกแบบเรียลไทม์ทันที
 * บันทึกทุกเหตุการณ์อัตโนมัติ: การเปิดหน้าเว็บ, การเปลี่ยน Template/ขนาดตัวอักษร/โหมด/ภาษา, การเลือกแท็บต่างๆ, การเปิด Accordion, การเลือกคำตอบแบบฝึกหัด/แบบทดสอบ, การเปิด Modal/QR Code, การกดลิงก์ และทุกการส่งฟอร์ม
 * เก็บทั้งในเครื่อง (`localStorage` สูงสุด 500 รายการล่าสุด) และซิงก์อัตโนมัติเข้า Google Sheet แท็บ **`ActivityLogs`**
-* สามารถดาวน์โหลดเป็นไฟล์มาตรฐาน **`.log`** (`website-activity-YYYY-MM-DD.log`) หรือ **`.csv`** ได้จากหน้า Admin ทันที
+* สามารถค้นหา และดาวน์โหลดเป็นไฟล์มาตรฐาน **`.log`** (`website-activity-YYYY-MM-DD.log`) หรือ **`.csv`** ได้ทั้งจากหน้าเว็บหลักและจากหน้า Admin ทันที
 
 ---
 
@@ -104,3 +105,4 @@ d:\New folder\
 | **v1.10** | 2026-12-13 | สร้างไฟล์คู่มือการใช้งานและบันทึกการปรับเปลี่ยน `MANUAL.md` | `MANUAL.md` |
 | **v1.11** | 2026-12-13 | เพิ่มระบบเก็บข้อมูลคำถาม-คำตอบของ Chatbot ลง `localStorage`, ส่งออก CSV, ซิงก์เข้า Google Sheet (`ChatbotLogs`) และแสดงรายงานในหน้า Admin | `script.js`, `admin-report.js`, `index.html`, `google-apps-script/Code.gs`, `MANUAL.md` |
 | **v1.12** | 2026-12-13 | เพิ่มระบบเก็บ Logfile ทุกกิจกรรม/การเลือกบนเว็บไซต์ (`activity-logger.js`), ซิงก์เข้า Google Sheet (`ActivityLogs`), ดูและดาวน์โหลดไฟล์ `.log` / `.csv` ในหน้า Admin | `activity-logger.js`, `admin-report.js`, `index.html`, `google-apps-script/Code.gs`, `MANUAL.md` |
+| **v1.13** | 2026-12-13 | เพิ่มส่วนแสดงผล **Live Activity Logfile Viewer (`#activity-log`)** บนหน้าเว็บไซต์หลักพร้อมเมนูลัด ช่องค้นหา และปุ่มดาวน์โหลด `.log` / `.csv` แบบเรียลไทม์ | `index.html`, `styles.css`, `activity-logger.js`, `script.js`, `MANUAL.md` |

@@ -22,6 +22,7 @@ const translations = {
     navSyllabus: 'เนื้อหาหลักสูตร',
     navHub: 'แบบฝึกหัด & ทดสอบ',
     navPortal: 'ระบบนักศึกษา',
+    navLog: 'Logfile',
     navTools: 'เครื่องมือ AI',
     navProjects: 'โปรเจกต์ตัวอย่าง',
     navFaq: 'FAQ',
@@ -219,7 +220,9 @@ const translations = {
     hubTitle: 'ระบบ <span class="gradient-text">แบบฝึกหัด ใบงาน และแบบทดสอบ</span>',
     hubSubtitle: 'ฝึกปฏิบัติครบทั้ง 6 บทเรียน บันทึกใบงาน และทำแบบทดสอบวัดผล พร้อมติดตามความก้าวหน้าทั้งหมดอัตโนมัติ (บันทึกในเครื่องแบบ Offline)',
     portalTitle: 'ระบบ <span class="gradient-text">นักศึกษา เช็คชื่อ และส่งงาน</span>',
-    portalSubtitle: 'บันทึกข้อมูลนักศึกษา เช็คชื่อเข้าเรียน และส่งลิงก์ผลงานเข้าสู่ Google Sheet อัตโนมัติ (Sheet ID: 1SwMaon-AgXCm2_MRW1JQSAHWzB9Y3UjJQp0udDUaFjQ)'
+    portalSubtitle: 'บันทึกข้อมูลนักศึกษา เช็คชื่อเข้าเรียน และส่งลิงก์ผลงานเข้าสู่ Google Sheet อัตโนมัติ (Sheet ID: 1SwMaon-AgXCm2_MRW1JQSAHWzB9Y3UjJQp0udDUaFjQ)',
+    logSecTitle: 'ระบบ <span class="gradient-text">เก็บ Logfile ทุกกิจกรรมบนเว็บไซต์</span>',
+    logSecSubtitle: 'บันทึกทุกการคลิก การเลือกเมนู เปลี่ยน Template ปรับขนาดตัวอักษร โหมด ภาษา แบบฝึกหัด แชตบอต และการส่งฟอร์มแบบเรียลไทม์ พร้อมดาวน์โหลดเป็นไฟล์ .log / .csv'
   },
 
   en: {
@@ -242,6 +245,7 @@ const translations = {
     navSyllabus: 'Syllabus',
     navHub: 'Practice & Quiz',
     navPortal: 'Student Portal',
+    navLog: 'Logfile',
     navTools: 'AI Tools',
     navProjects: 'Projects',
     navFaq: 'FAQ',
@@ -439,7 +443,9 @@ const translations = {
     hubTitle: 'Interactive <span class="gradient-text">Exercises, Worksheets & Quiz</span>',
     hubSubtitle: 'Complete all 6 module exercises, save practical business worksheets, take the 10-question assessment, and track your full progress offline.',
     portalTitle: 'Student <span class="gradient-text">Info, Attendance & Submissions</span>',
-    portalSubtitle: 'Automatically log student registration, class attendance, and assignment links to Google Sheet (ID: 1SwMaon-AgXCm2_MRW1JQSAHWzB9Y3UjJQp0udDUaFjQ).'
+    portalSubtitle: 'Automatically log student registration, class attendance, and assignment links to Google Sheet (ID: 1SwMaon-AgXCm2_MRW1JQSAHWzB9Y3UjJQp0udDUaFjQ).',
+    logSecTitle: 'Real-Time <span class="gradient-text">Website Activity Logfile</span>',
+    logSecSubtitle: 'Automatically records every click, menu selection, template/theme/font/language change, exercise, chatbot query, and form submission—downloadable as .log or .csv.'
   }
 };
 
@@ -720,6 +726,7 @@ function setLanguage(lang) {
   if (typeof renderLearningHub === 'function') renderLearningHub();
   if (typeof renderStudentPortal === 'function') renderStudentPortal();
   if (typeof renderAdminUI === 'function') renderAdminUI();
+  if (typeof renderLiveLogViewer === 'function') renderLiveLogViewer();
   requestAnimationFrame(recalcOpenAccordions);
 }
 

@@ -86,6 +86,7 @@
           <li><a href="#syllabus" data-i18n="navSyllabus">เนื้อหาหลักสูตร</a></li>
           <li><a href="#learning-hub" data-i18n="navHub">แบบฝึกหัด & ทดสอบ</a></li>
           <li><a href="#student-portal" data-i18n="navPortal">ระบบนักศึกษา</a></li>
+          <li><a href="#activity-log" data-i18n="navLog">Logfile</a></li>
           <li><a href="#tools" data-i18n="navTools">เครื่องมือ AI</a></li>
           <li><a href="#projects" data-i18n="navProjects">โปรเจกต์ตัวอย่าง</a></li>
           <li><a href="#faq" data-i18n="navFaq">FAQ</a></li>
@@ -118,6 +119,7 @@
         <a href="#syllabus" onclick="closeMobileMenu()" data-i18n="navSyllabus">เนื้อหาหลักสูตร</a>
         <a href="#learning-hub" onclick="closeMobileMenu()" data-i18n="navHub">แบบฝึกหัด & ทดสอบ</a>
         <a href="#student-portal" onclick="closeMobileMenu()" data-i18n="navPortal">ระบบนักศึกษา</a>
+        <a href="#activity-log" onclick="closeMobileMenu()" data-i18n="navLog">Logfile กิจกรรม</a>
         <a href="#tools" onclick="closeMobileMenu()" data-i18n="navTools">เครื่องมือ AI</a>
         <a href="#projects" onclick="closeMobileMenu()" data-i18n="navProjects">โปรเจกต์ตัวอย่าง</a>
         <a href="#faq" onclick="closeMobileMenu()" data-i18n="navFaq">FAQ</a>
@@ -731,6 +733,39 @@
     </section>
 
     <!-- =========================================
+         Live Activity Logfile Viewer
+         ========================================= -->
+    <section id="activity-log">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Real-Time Activity Logfile</span>
+          <h2 class="section-title" data-i18n-html="logSecTitle">ระบบ <span class="gradient-text">เก็บ Logfile ทุกกิจกรรมบนเว็บไซต์</span></h2>
+          <p class="section-subtitle" data-i18n="logSecSubtitle">
+            บันทึกทุกการคลิก การเลือกเมนู เปลี่ยน Template ปรับขนาดตัวอักษร โหมด ภาษา แบบฝึกหัด แชตบอต และการส่งฟอร์มแบบเรียลไทม์ พร้อมดาวน์โหลดเป็นไฟล์ .log / .csv
+          </p>
+        </div>
+
+        <div class="card reveal">
+          <div class="log-viewer-top">
+            <div class="log-viewer-meta">
+              <span class="pulse-dot"></span>
+              <strong id="liveLogCount">0 กิจกรรมที่บันทึกแล้ว</strong>
+              <span class="module-pill" id="liveLogSession">Session: -</span>
+            </div>
+            <div class="log-viewer-actions">
+              <input type="search" id="liveLogSearch" class="admin-search" placeholder="ค้นหาใน Logfile..." />
+              <button type="button" class="btn btn-primary btn-sm" id="liveDownloadLogBtn" onclick="downloadActivityLogFile()">ดาวน์โหลด .log</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="liveDownloadCsvBtn" onclick="downloadActivityCsvFile()">ดาวน์โหลด CSV</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="liveClearLogBtn" onclick="clearLocalActivityLogs()">ล้าง Log</button>
+            </div>
+          </div>
+
+          <div class="log-console" id="liveLogConsole" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
          AI Tools & Tech Stack
          ========================================= -->
     <section id="tools">
@@ -1026,6 +1061,7 @@
           <a href="#syllabus" data-i18n="navSyllabus">เนื้อหาหลักสูตร</a>
           <a href="#learning-hub" data-i18n="navHub">แบบฝึกหัด & ทดสอบ</a>
           <a href="#student-portal" data-i18n="navPortal">ระบบนักศึกษา</a>
+          <a href="#activity-log" data-i18n="navLog">Logfile</a>
           <a href="#projects" data-i18n="navProjects">โปรเจกต์ตัวอย่าง</a>
           <a href="#faq" data-i18n="navFaq">FAQ</a>
           <a href="#top" onclick="event.preventDefault(); openAdminModal();">Admin Report</a>
@@ -1286,10 +1322,10 @@
     </div>
   </div>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
   <script src="learning-hub.js?v=2"></script>
   <script src="student-portal.js?v=2"></script>
   <script src="admin-report.js?v=3"></script>
-  <script src="activity-logger.js?v=1"></script>
+  <script src="activity-logger.js?v=2"></script>
 </body>
 </html>
