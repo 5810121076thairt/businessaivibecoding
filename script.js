@@ -197,7 +197,14 @@ const translations = {
     closeBtn: 'ปิดหน้าต่าง',
     pmPromptHeading: 'แนวทางการสั่งงานด้วย AI Vibecode:',
     pmFeatHeading: 'องค์ประกอบธุรกิจที่ได้รับ:',
-    gotItBtn: 'รับทราบ'
+    gotItBtn: 'รับทราบ',
+
+    /* Chatbot UI */
+    chatFabLabel: 'ถาม-ตอบรายวิชา',
+    chatTitle: 'ผู้ช่วยถาม-ตอบรายวิชา',
+    chatStatus: 'Offline • ข้อมูลเฉพาะในเว็บไซต์นี้',
+    chatResetTitle: 'เริ่มสนทนาใหม่',
+    chatPlaceholder: 'พิมพ์คำถามเกี่ยวกับรายวิชานี้...'
   },
 
   en: {
@@ -395,7 +402,14 @@ const translations = {
     closeBtn: 'Close',
     pmPromptHeading: 'AI Vibecode Prompting Approach:',
     pmFeatHeading: 'Key Business Components Included:',
-    gotItBtn: 'Got it'
+    gotItBtn: 'Got it',
+
+    /* Chatbot UI */
+    chatFabLabel: 'Course Q&A',
+    chatTitle: 'Course Q&A Assistant',
+    chatStatus: 'Offline • Website content only',
+    chatResetTitle: 'Reset conversation',
+    chatPlaceholder: 'Ask a question about this course...'
   }
 };
 
@@ -672,6 +686,7 @@ function setLanguage(lang) {
 
   document.getElementById('toggleAllSyllabus').textContent = allExpanded ? dict.collapseAll : dict.expandAll;
   renderVibeSimulator();
+  if (typeof renderChatQuickReplies === 'function') renderChatQuickReplies();
   requestAnimationFrame(recalcOpenAccordions);
 }
 
@@ -769,6 +784,7 @@ document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+    toggleChatbot(false);
   }
 });
 
@@ -807,9 +823,220 @@ window.addEventListener('scroll', () => {
 });
 
 /* =========================================
-   8. Initialize Preferences on Load
+   8. Offline Q&A Chatbot (Strictly Website Content Only)
+   ========================================= */
+const chatQuickQuestions = {
+  th: [
+    'AI Vibecode คืออะไร?',
+    'มีกี่ Module?',
+    'ไม่เคยเขียนโค้ดเรียนได้ไหม?',
+    'เกณฑ์การให้คะแนน',
+    'ตัวอย่างโปรเจกต์'
+  ],
+  en: [
+    'What is AI Vibecode?',
+    'How many modules?',
+    'No coding experience?',
+    'Grading breakdown',
+    'Sample projects'
+  ]
+};
+
+const chatWelcome = {
+  th: 'สวัสดีครับ! ผมเป็นผู้ช่วยถาม-ตอบแบบ Offline สำหรับรายวิชา "การพัฒนาเว็บไซต์ทางธุรกิจ ด้วย AI Vibecode"\n\nคุณสามารถถามเกี่ยวกับเนื้อหาหลักสูตร, ผลลัพธ์การเรียนรู้, เครื่องมือ AI, ตัวอย่างโปรเจกต์, เกณฑ์การประเมินผล หรือกดเลือกคำถามแนะนำด้านล่างได้เลยครับ',
+  en: 'Hello! I am the offline Q&A assistant for "Business Website Development with AI Vibecode".\n\nAsk me anything about the course syllabus, learning outcomes, AI tools, sample projects, grading criteria, or tap a suggested question below!'
+};
+
+const chatOutOfScope = {
+  th: 'ขออภัยครับ ผมตอบได้เฉพาะคำถามที่เกี่ยวกับข้อมูลในเว็บไซต์รายวิชา "การพัฒนาเว็บไซต์ทางธุรกิจ ด้วย AI Vibecode" เท่านั้นครับ\n\nลองถามเกี่ยวกับ: เนื้อหา 6 Modules, แนวคิด AI Vibecode, เครื่องมือที่ใช้, ตัวอย่างโปรเจกต์, กลุ่มเป้าหมาย, เกณฑ์คะแนน หรือคำถามที่พบบ่อย (FAQ) ได้เลยครับ',
+  en: 'Sorry, I can only answer questions strictly based on the content of the "Business Website Development with AI Vibecode" website.\n\nTry asking about: the 6 Modules syllabus, AI Vibecode workflow, tools & tech stack, sample projects, target audience, grading criteria, or FAQs.'
+};
+
+const chatKnowledgeBase = [
+  {
+    keywords: ['สวัสดี', 'หวัดดี', 'ทักทาย', 'ดีครับ', 'ดีค่ะ', 'hello', 'hi', 'hey'],
+    th: 'สวัสดีครับ! ยินดีต้อนรับสู่รายวิชา "การพัฒนาเว็บไซต์ทางธุรกิจ ด้วย AI Vibecode" มีเรื่องไหนเกี่ยวกับรายวิชานี้ที่อยากทราบไหมครับ?',
+    en: 'Hello! Welcome to "Business Website Development with AI Vibecode". What would you like to know about this course?'
+  },
+  {
+    keywords: ['vibecode', 'vibe coding', 'คืออะไร', 'เกี่ยวกับวิชา', 'จุดเด่น', 'ทำไมต้องเรียน', 'workflow', 'ขั้นตอนการทำงาน', 'overview', 'what is', 'about'],
+    th: 'AI Vibecode (Vibe Coding) คือแนวทางการสร้างเว็บไซต์ธุรกิจโดยเปลี่ยนบทบาทจาก "คนพิมพ์โค้ด" เป็น "ผู้กำกับงาน AI" เน้นเข้าใจโจทย์ธุรกิจ ออกแบบประสบการณ์ผู้ใช้ และสั่งงาน AI ให้ได้เว็บที่ใช้งานจริงอย่างรวดเร็ว\n\nขั้นตอนการทำงาน 4 ขั้น:\n1. กำหนดเป้าหมายธุรกิจและกลุ่มลูกค้า\n2. ร่างโครงสร้างหน้าเว็บและบรรยากาศแบรนด์ (Vibe)\n3. สั่งงาน AI สร้างและปรับแต่ง HTML / CSS / JS\n4. ทดสอบบนมือถือและนำขึ้นออนไลน์ (Deploy)',
+    en: 'AI Vibecode (Vibe Coding) shifts your role from "typing code" to "directing AI"—focusing on business goals, UX design, and rapid prototyping.\n\n4-Step Workflow:\n1. Define business goals & target customers\n2. Draft site structure & brand vibe\n3. Direct AI to build & refine HTML / CSS / JS\n4. Test on mobile & deploy live online'
+  },
+  {
+    keywords: ['module 1', 'โมดูล 1', 'บทที่ 1', 'ปูพื้นฐาน'],
+    th: 'Module 1: ปูพื้นฐานเว็บไซต์ทางธุรกิจ และแนวคิด AI Vibecode\n• บทบาทของเว็บไซต์ต่อความน่าเชื่อถือและยอดขาย\n• แนวคิด Vibe Coding และภาพรวม HTML/CSS/JS โดยไม่ต้องท่องจำ\n• Workshop: สร้างหน้าเว็บแนะนำธุรกิจหน้าแรกด้วย AI ภายใน 30 นาที',
+    en: 'Module 1: Business Web Foundations & AI Vibecode Mindset\n• Role of websites in credibility & sales\n• Vibe Coding mindset & high-level HTML/CSS/JS overview\n• Workshop: Build your first business intro page with AI in 30 minutes'
+  },
+  {
+    keywords: ['module 2', 'โมดูล 2', 'บทที่ 2', 'wireframe', 'brand identity', 'แบรนด์'],
+    th: 'Module 2: การวางโครงสร้างเนื้อหา (Wireframe) และ Brand Identity\n• วิเคราะห์กลุ่มเป้าหมายและจุดขาย (USP)\n• โครงสร้าง Landing Page ที่ปิดการขาย (Hero, Benefits, Social Proof, CTA)\n• เลือกชุดสี ฟอนต์ และใช้ AI ช่วยเขียน Copywriting/สร้างภาพ\n• Workshop: ออกแบบแผนผังเว็บไซต์ (Blueprint) ของตนเอง',
+    en: 'Module 2: Content Wireframing & Brand Identity\n• Target audience, USP, and conversion goals\n• High-converting Landing Page anatomy (Hero, Benefits, Social Proof, CTA)\n• Color palettes, typography, and AI copywriting/visuals\n• Workshop: Create your Business Website Blueprint'
+  },
+  {
+    keywords: ['module 3', 'โมดูล 3', 'บทที่ 3', 'prompt', 'สั่งงาน ai'],
+    th: 'Module 3: เทคนิคการเขียน Prompt และลงมือสร้างเว็บด้วย AI Vibecode\n• โครงสร้าง Prompt ที่ดี (Role, Context, Style, Sections, Constraints)\n• การปรับแก้ทีละส่วน (Iterative Prompting)\n• สร้าง Navbar, Hero, แคตตาล็อก, ตารางราคา และ Footer\n• Workshop: พัฒนาหน้าเว็บธุรกิจหลัก (index.html) เวอร์ชันแรก',
+    en: 'Module 3: Prompting Techniques & Building with AI Vibecode\n• Effective web prompt structure (Role, Context, Style, Sections, Constraints)\n• Iterative prompting to refine sections precisely\n• Building Navbar, Hero, Catalog, Pricing Table, and Footer\n• Workshop: Build the first full version of your business homepage (index.html)'
+  },
+  {
+    keywords: ['module 4', 'โมดูล 4', 'บทที่ 4', 'ux', 'ui', 'responsive', 'interactive', 'debug'],
+    th: 'Module 4: การยกระดับ UX/UI, Responsive Design และลูกเล่น Interactive\n• ปรับการแสดงผลบนมือถือ แท็บเล็ต และเดสก์ท็อป\n• เพิ่มลูกเล่น JavaScript ด้วย AI (Tab, ปรับขนาดอักษร, เปลี่ยน Template, โหมดกลางวัน/กลางคืน)\n• พื้นฐาน SEO และ AI-Assisted Debugging\n• Workshop: อัปเกรดหน้าเว็บให้รองรับมือถือ 100%',
+    en: 'Module 4: Elevating UX/UI, Responsive Design & Interactivity\n• Mobile, tablet, and desktop responsiveness\n• Adding JS interactivity (tabs, font scaler, template switcher, Day/Night mode)\n• On-page SEO basics & AI-Assisted Debugging\n• Workshop: Upgrade your site to 100% mobile-ready'
+  },
+  {
+    keywords: ['module 5', 'โมดูล 5', 'บทที่ 5', 'ฟอร์ม', 'line oa', 'google maps', 'pdpa', 'analytics', 'การตลาด'],
+    th: 'Module 5: การเชื่อมต่อเครื่องมือธุรกิจและการตลาดออนไลน์\n• เชื่อมต่อฟอร์มรับข้อมูลลูกค้า (Contact Form / Google Forms / Formspree)\n• ฝัง Google Maps และปุ่มติดต่อด่วน (Line OA, Messenger, โทรศัพท์)\n• เครื่องมือวัดผล (Google Analytics / Meta Pixel) และพื้นฐาน PDPA / ลิขสิทธิ์\n• Workshop: เชื่อมต่อช่องทางรับออเดอร์เข้ากับเว็บไซต์',
+    en: 'Module 5: Connecting Business & Online Marketing Tools\n• Integrating customer forms (Contact Form / Google Forms / Formspree)\n• Embedding Google Maps & quick-contact buttons (Line OA, Messenger, Phone)\n• Visitor analytics (Google Analytics / Meta Pixel) & PDPA/licensing basics\n• Workshop: Connect order/inquiry channels to your site'
+  },
+  {
+    keywords: ['module 6', 'โมดูล 6', 'บทที่ 6', 'deploy', 'โฮสติ้ง', 'โดเมน', 'pitching', 'ออนไลน์'],
+    th: 'Module 6: การนำเว็บไซต์ขึ้นออนไลน์ (Deployment) และนำเสนอโปรเจกต์\n• รู้จักโดเมนเนมและโฮสติ้งยุคใหม่\n• นำเว็บขึ้นออนไลน์ฟรีด้วย GitHub Pages / Netlify / Vercel\n• Pre-launch Checklist และการนำเสนอผลงาน (Final Project Pitching)\n• Final Project: เผยแพร่เว็บไซต์ธุรกิจจริงพร้อมลิงก์ใช้งาน',
+    en: 'Module 6: Live Deployment & Final Project Pitching\n• Domain names and modern static hosting\n• Free deployment via GitHub Pages / Netlify / Vercel\n• Pre-launch quality checklist & Final Project Pitching\n• Final Project: Publish your live business website URL'
+  },
+  {
+    keywords: ['กี่ module', 'หลักสูตร', 'แผนการเรียน', 'เนื้อหา', 'เรียนอะไรบ้าง', 'syllabus', 'modules', 'curriculum', 'topics'],
+    th: 'รายวิชานี้แบ่งออกเป็น 6 Modules แบบปฏิบัติ 100%:\n1. ปูพื้นฐานเว็บธุรกิจ & แนวคิด AI Vibecode\n2. วางโครงสร้าง Wireframe & Brand Identity\n3. เทคนิคเขียน Prompt & ลงมือสร้างเว็บ\n4. ยกระดับ UX/UI, Responsive & Interactive\n5. เชื่อมต่อเครื่องมือธุรกิจ (Form, Maps, Line OA, Analytics)\n6. นำขึ้นออนไลน์ (Deployment) & นำเสนอโปรเจกต์\n\nพิมพ์ถามเจาะจง เช่น "Module 3" เพื่อดูรายละเอียดเพิ่มเติมได้ครับ',
+    en: 'This course has 6 hands-on Modules:\n1. Business Web Foundations & AI Vibecode Mindset\n2. Content Wireframing & Brand Identity\n3. Prompting Techniques & Building with AI\n4. UX/UI, Responsive Design & Interactivity\n5. Business & Marketing Tool Integrations\n6. Live Deployment & Final Project Pitching\n\nAsk about any specific module (e.g., "Module 3") for details!'
+  },
+  {
+    keywords: ['สิ่งที่จะได้เรียนรู้', 'ผลลัพธ์', 'จบแล้วได้อะไร', 'ได้อะไร', 'outcome', 'achieve', 'skills'],
+    th: 'หลังจบรายวิชา ผู้เรียนจะได้รับ 4 ทักษะหลัก:\n1. วางโครงสร้างเว็บไซต์ธุรกิจได้อย่างเป็นระบบ\n2. เชี่ยวชาญการเขียน Prompt ควบคุม AI สร้าง HTML/CSS/JS\n3. ปรับแต่ง UX/UI รองรับมือถือและเพิ่มลูกเล่น Interactive\n4. แก้ปัญหา (Debugging) และนำเว็บไซต์ขึ้นออนไลน์จริงได้ด้วยตนเอง พร้อมลิงก์ URL ใช้งานจริงอย่างน้อย 1 เว็บไซต์',
+    en: 'By the end of the course, you will achieve 4 core outcomes:\n1. Design high-impact business website structures\n2. Master prompt engineering for HTML/CSS/JS creation\n3. Polish UX/UI, mobile responsiveness, and interactivity\n4. Debug and deploy at least 1 live business website with a shareable URL'
+  },
+  {
+    keywords: ['เครื่องมือ', 'tech stack', 'ซอฟต์แวร์', 'โปรแกรม', 'github', 'vercel', 'netlify', 'tools', 'stack'],
+    th: 'เครื่องมือและเทคโนโลยีที่ใช้ในรายวิชา (มีเวอร์ชันฟรีทั้งหมด):\n• AI Coding Assistants (สร้าง/ปรับแก้โค้ดจาก Prompt)\n• AI Image & Copywriting (สร้างภาพประกอบและคำโฆษณา)\n• HTML5 / CSS3 / JavaScript\n• GitHub Pages / Vercel / Netlify (นำเว็บขึ้นออนไลน์ฟรีพร้อม HTTPS)',
+    en: 'Tools & Tech Stack (all offer free tiers):\n• AI Coding Assistants (Prompt-to-Code)\n• AI Image & Copywriting tools\n• HTML5 / CSS3 / JavaScript\n• GitHub Pages / Vercel / Netlify (free hosting with HTTPS)'
+  },
+  {
+    keywords: ['โปรเจกต์', 'ตัวอย่าง', 'คาเฟ่', 'เอเจนซี่', 'ที่ปรึกษา', 'สินค้า', 'sale page', 'พอร์ตโฟลิโอ', 'ฟรีแลนซ์', 'project', 'showcase', 'portfolio', 'cafe', 'agency'],
+    th: 'ตัวอย่างโปรเจกต์เว็บไซต์ธุรกิจที่สร้างได้จากรายวิชานี้มี 4 รูปแบบหลัก:\n1. เว็บไซต์ร้านคาเฟ่ & เบเกอรี่ (เมนู, Line OA, Google Maps)\n2. เว็บไซต์เอเจนซี่ & ที่ปรึกษาธุรกิจ (บริการ, ตารางราคา, ฟอร์มขอใบเสนอราคา)\n3. Landing Page เปิดตัวสินค้า / Sale Page (เน้นปิดการขาย, โปรโมชัน, FAQ)\n4. พอร์ตโฟลิโอรับงานฟรีแลนซ์ (แกลเลอรีผลงาน, ตารางคิวติดต่องาน)',
+    en: '4 Business Website Project Examples in this course:\n1. Café & Bakery Website (Menu grid, Line OA, Google Maps)\n2. Consulting & Agency Site (Services, pricing table, lead form)\n3. Product Launch Landing Page (Conversion-focused Sale Page)\n4. Freelancer Portfolio Site (Interactive gallery & booking)'
+  },
+  {
+    keywords: ['เหมาะกับใคร', 'กลุ่มเป้าหมาย', 'ใครเรียนได้', 'นักศึกษา', 'sme', 'ผู้ประกอบการ', 'audience', 'who is this for'],
+    th: 'รายวิชานี้เหมาะกับ:\n• นักศึกษาสายบริหารธุรกิจ การตลาด ดิจิทัล หรือสาขาอื่นๆ\n• ผู้ประกอบการ SME เจ้าของแบรนด์ และผู้ขายออนไลน์\n• ผู้ที่ไม่มีพื้นฐานการเขียนโปรแกรม แต่อยากสร้างเว็บได้จริง\n• ผู้ที่ต้องการอัปสกิลการทำงานร่วมกับ AI เพื่อลดเวลาและต้นทุน',
+    en: 'This course is ideal for:\n• Business, marketing, and digital students\n• SME entrepreneurs, brand owners, and online sellers\n• Complete beginners with zero coding background\n• Professionals looking to upskill with AI workflows'
+  },
+  {
+    keywords: ['คะแนน', 'ประเมิน', 'เกรด', 'สอบ', 'สัดส่วน', 'grading', 'evaluation', 'assessment', 'score'],
+    th: 'สัดส่วนการวัดและประเมินผล (ตัวอย่าง):\n• กิจกรรม Workshop ระหว่างเรียน: 30%\n• การวางแผนโครงสร้างและ Brand Blueprint: 20%\n• โปรเจกต์เว็บไซต์ธุรกิจ (Final Project & Deploy): 35%\n• การนำเสนอผลงาน (Pitching) และการมีส่วนร่วม: 15%',
+    en: 'Sample Grading & Evaluation Breakdown:\n• In-Class Hands-on Workshops: 30%\n• Website Structure & Brand Blueprint: 20%\n• Final Business Website Project & Deployment: 35%\n• Final Pitching & Class Participation: 15%'
+  },
+  {
+    keywords: ['ไม่เคยเขียนโค้ด', 'พื้นฐาน', 'เขียนโปรแกรม', 'ยากไหม', 'เรียนทันไหม', 'coding', 'beginner', 'prerequisite', 'experience'],
+    th: 'ไม่เคยเขียนโค้ดมาก่อนก็เรียนได้แน่นอนครับ! รายวิชานี้เริ่มจาก 0 พื้นฐานโค้ด โดยใช้แนวคิด AI Vibecode ที่สื่อสารด้วยภาษาธรรมชาติและเน้นความเข้าใจธุรกิจ พร้อมฝึกตรวจและปรับแก้โค้ดทีละขั้นตอน',
+    en: 'Zero coding experience is required! This course is beginner-friendly and uses AI Vibecode—starting from natural language and business goals, guiding you step-by-step.'
+  },
+  {
+    keywords: ['คอม', 'สเปก', 'โน้ตบุ๊ก', 'ค่าใช้จ่าย', 'ฟรี', 'เสียเงิน', 'laptop', 'computer', 'spec', 'cost', 'paid', 'free'],
+    th: 'ใช้คอมพิวเตอร์โน้ตบุ๊กทั่วไปที่เชื่อมต่ออินเทอร์เน็ตได้เลยครับ ไม่ต้องสเปกสูง และเครื่องมือ AI รวมถึงโฮสติ้ง (GitHub Pages / Vercel / Netlify) ที่ใช้ในรายวิชามีเวอร์ชันฟรีเพียงพอสำหรับเรียนและทำโปรเจกต์จริง',
+    en: 'Any standard laptop with an internet connection works great. All AI tools and hosting platforms (GitHub Pages / Vercel / Netlify) used in the course offer free tiers sufficient for your projects.'
+  },
+  {
+    keywords: ['ลงทะเบียน', 'สมัคร', 'ติดต่อ', 'ผู้สอน', 'รหัสวิชา', 'หน่วยกิต', 'register', 'contact', 'instructor', 'credit', 'enroll'],
+    th: 'คุณสามารถกดปุ่ม "ลงทะเบียน / สอบถาม" ที่แถบเมนูด้านบน หรือส่วนท้ายของหน้าเว็บเพื่อเปิดฟอร์มติดต่อผู้สอนได้เลยครับ (ในหน้าเว็บมีพื้นที่ระบุรหัสวิชา หน่วยกิต และชื่อผู้สอนที่สามารถปรับแก้ได้ตามสถานศึกษา)',
+    en: 'You can click the "Register / Inquire" button in the top navigation bar or at the bottom CTA section to open the inquiry form (course code, credits, and instructor info are displayed in the Contact section).'
+  },
+  {
+    keywords: ['เทมเพลต', 'ขนาดตัวอักษร', 'ภาษา', 'กลางวัน', 'กลางคืน', 'โหมด', 'template', 'font size', 'theme', 'dark', 'light', 'language'],
+    th: 'ที่แถบเครื่องมือด้านบนสุดของเว็บไซต์ คุณสามารถปรับแต่งได้ 4 อย่างทันที:\n• เลือก Template 3 แบบ (Modern Tech, ธุรกิจทางการ, ครีเอทีฟ)\n• ปรับขนาดตัวอักษร (A- / 100% / A+)\n• สลับโหมดกลางวัน / กลางคืน\n• สลับภาษา ไทย / EN',
+    en: 'Using the top preferences toolbar, you can customize 4 settings anytime:\n• 3 Website Templates (Modern Tech, Corporate, Creative)\n• Font Size controls (A- / 100% / A+)\n• Day / Night mode toggle\n• Thai / English language switcher'
+  }
+];
+
+function toggleChatbot(forceState) {
+  const panel = document.getElementById('chatbotPanel');
+  const isOpen = typeof forceState === 'boolean' ? forceState : !panel.classList.contains('open');
+  panel.classList.toggle('open', isOpen);
+  if (isOpen) {
+    const msgs = document.getElementById('chatbotMessages');
+    if (msgs.children.length === 0) initChatMessages();
+    setTimeout(() => document.getElementById('chatbotInput').focus(), 100);
+  }
+}
+
+function appendChatMessage(text, sender) {
+  const msgs = document.getElementById('chatbotMessages');
+  const div = document.createElement('div');
+  div.className = `chat-msg ${sender}`;
+  div.textContent = text;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function renderChatQuickReplies() {
+  const container = document.getElementById('chatbotQuickReplies');
+  if (!container) return;
+  const list = chatQuickQuestions[currentLang];
+  container.innerHTML = '';
+  list.forEach(q => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'quick-chip';
+    btn.textContent = q;
+    btn.addEventListener('click', () => handleChatQuery(q));
+    container.appendChild(btn);
+  });
+}
+
+function initChatMessages() {
+  const msgs = document.getElementById('chatbotMessages');
+  msgs.innerHTML = '';
+  appendChatMessage(chatWelcome[currentLang], 'bot');
+  renderChatQuickReplies();
+}
+
+function resetChat() {
+  initChatMessages();
+}
+
+function findOfflineAnswer(query) {
+  const q = query.toLowerCase().trim();
+  if (!q) return chatOutOfScope[currentLang];
+
+  let bestEntry = null;
+  let bestScore = 0;
+
+  for (const entry of chatKnowledgeBase) {
+    let score = 0;
+    for (const kw of entry.keywords) {
+      if (q.includes(kw.toLowerCase())) {
+        // Longer keyword phrases carry higher specificity
+        score += kw.length >= 6 ? 3 : 2;
+      }
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      bestEntry = entry;
+    }
+  }
+
+  return bestEntry ? bestEntry[currentLang] : chatOutOfScope[currentLang];
+}
+
+function handleChatQuery(text) {
+  const trimmed = text.trim();
+  if (!trimmed) return;
+  appendChatMessage(trimmed, 'user');
+  const answer = findOfflineAnswer(trimmed);
+  setTimeout(() => {
+    appendChatMessage(answer, 'bot');
+  }, 180);
+}
+
+document.getElementById('chatbotForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const input = document.getElementById('chatbotInput');
+  handleChatQuery(input.value);
+  input.value = '';
+});
+
+/* =========================================
+   9. Initialize Preferences on Load
    ========================================= */
 applyTemplate(currentTemplate);
 applyTheme(currentTheme);
 applyFontSize(currentFontIndex);
 setLanguage(currentLang);
+renderChatQuickReplies();
