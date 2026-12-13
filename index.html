@@ -59,6 +59,12 @@
             <button class="seg-btn" data-lang-btn="th" onclick="setLanguage('th')">ไทย</button>
             <button class="seg-btn" data-lang-btn="en" onclick="setLanguage('en')">EN</button>
           </div>
+
+          <!-- Admin Report Button -->
+          <button type="button" class="seg-btn admin-util-btn" onclick="openAdminModal()" title="Admin Registration Report">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <span>Admin</span>
+          </button>
         </div>
       </div>
     </div>
@@ -1022,6 +1028,7 @@
           <a href="#student-portal" data-i18n="navPortal">ระบบนักศึกษา</a>
           <a href="#projects" data-i18n="navProjects">โปรเจกต์ตัวอย่าง</a>
           <a href="#faq" data-i18n="navFaq">FAQ</a>
+          <a href="#top" onclick="event.preventDefault(); openAdminModal();">Admin Report</a>
         </div>
       </div>
       <div class="copyright" data-i18n="copyright">
@@ -1191,8 +1198,85 @@
     </div>
   </div>
 
+  <!-- =========================================
+       Modal: Admin Registration Report (Password: Admin1234)
+       ========================================= -->
+  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="admDashTitle">
+    <div class="modal-dialog admin-modal-dialog">
+      <button class="modal-close" onclick="closeModal('adminModal')" aria-label="Close">✕</button>
+
+      <!-- Admin Login View -->
+      <div id="adminLoginView" class="admin-login-box">
+        <span class="section-tag" style="margin-bottom:10px;">Admin Access</span>
+        <h3 id="admLoginTitle" style="font-size:1.35rem; margin-bottom:8px;">เข้าสู่ระบบผู้ดูแล (Admin)</h3>
+        <p id="admLoginDesc" style="color:var(--text-secondary); font-size:0.92rem; margin-bottom:20px;"></p>
+
+        <form id="adminLoginForm">
+          <div class="form-group">
+            <label for="adminPassInput" id="admPassLabel">รหัสผ่าน Admin</label>
+            <input type="password" id="adminPassInput" autocomplete="off" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;" id="admLoginBtn">เข้าสู่ระบบ</button>
+          <div class="hub-feedback" id="adminLoginError"></div>
+        </form>
+      </div>
+
+      <!-- Admin Dashboard View -->
+      <div id="adminDashboardView" style="display:none;">
+        <div class="admin-dash-header">
+          <div>
+            <span class="section-tag" style="margin-bottom:6px;">Admin Dashboard</span>
+            <h3 id="admDashTitle" style="font-size:1.35rem;">รายงานผลการลงทะเบียนและข้อมูลนักศึกษา (Admin)</h3>
+          </div>
+          <div class="admin-header-btns">
+            <button type="button" class="btn btn-secondary btn-sm" id="admRefreshBtn" onclick="loadAdminReportData()">รีเฟรชข้อมูล</button>
+            <button type="button" class="btn btn-primary btn-sm" id="admExportBtn" onclick="exportAdminCsv()">ส่งออก CSV</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="admLogoutBtn" onclick="adminLogout()">ออกจากระบบ</button>
+          </div>
+        </div>
+
+        <div id="adminDataSource" class="admin-source-note"></div>
+
+        <!-- Summary Stats -->
+        <div class="progress-stats-grid" style="margin-bottom:16px;">
+          <div class="progress-stat-box">
+            <span id="admStatStLbl">ลงทะเบียนนักศึกษา</span>
+            <strong id="admCountStudents">0</strong>
+          </div>
+          <div class="progress-stat-box">
+            <span id="admStatAttLbl">เช็คชื่อเข้าเรียน</span>
+            <strong id="admCountAttendance">0</strong>
+          </div>
+          <div class="progress-stat-box">
+            <span id="admStatAsgLbl">ส่งงาน / โปรเจกต์</span>
+            <strong id="admCountAssignments">0</strong>
+          </div>
+        </div>
+
+        <!-- Report Tabs + Search -->
+        <div class="admin-toolbar">
+          <div class="segmented-switch" role="tablist">
+            <button type="button" class="seg-btn active" data-admin-tab="students" id="admTabStBtn" onclick="switchAdminTab('students')">รายชื่อลงทะเบียน</button>
+            <button type="button" class="seg-btn" data-admin-tab="attendance" id="admTabAttBtn" onclick="switchAdminTab('attendance')">รายงานเช็คชื่อ</button>
+            <button type="button" class="seg-btn" data-admin-tab="assignments" id="admTabAsgBtn" onclick="switchAdminTab('assignments')">รายงานส่งงาน</button>
+          </div>
+          <input type="search" id="adminSearchInput" class="admin-search" placeholder="ค้นหา..." />
+        </div>
+
+        <!-- Data Table -->
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead id="adminTableHead"></thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="script.js?v=2"></script>
   <script src="learning-hub.js?v=2"></script>
   <script src="student-portal.js?v=2"></script>
+  <script src="admin-report.js?v=1"></script>
 </body>
 </html>

@@ -96,12 +96,49 @@ function doPost(e) {
   }
 }
 
-function doGet() {
-  return ContentService
-    .createTextOutput(JSON.stringify({
-      status: 'ok',
-      message: 'AI Vibecode Course Google Sheet Sync Endpoint is active.',
-      sheetId: SHEET_ID
-    }))
-    .setMimeType(ContentService.MimeType.JSON);
+function readSheetRows(ss, sheetName) {
+  const sheet = ss.getSheetByName(sheetName);
+  if (!sheet) return [];
+  const values = sheet.getDataRange().getValues();
+  if (values.length <= 1) return [];
+  const rows = [];
+  for (let i = 1; i < values.length; i++) {
+    rows.push(values[i].map(cell => {
+      if (cell instanceof Date) {
+        return Utilities.formatDate(cell, 'Asia/Bangkok', 'yyyy-MM-dd HH:mm:ss');
+      }
+      return String(cell === null || cell === undefined ? '' : cell);
+    }));
+  }
+  return rows.reverse(); // Newest first
+}
+
+function doGet(e) {
+  try {
+    const action = e && e.parameter ? e.parameter.action : '';
+    if (action === 'report') {
+      const ss = SpreadsheetApp.openById(SHEET_ID);
+      return ContentService
+        .createTextOutput(JSON.stringify({
+          status: 'ok',
+          sheetId: SHEET_ID,
+          students: readSheetRows(ss, 'Students'),
+          attendance: readSheetRows(ss, 'Attendance'),
+          assignments: readSheetRows(ss, 'Assignments')
+        }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    return ContentService
+      .createTextOutput(JSON.stringify({
+        status: 'ok',
+        message: 'AI Vibecode Course Google Sheet Sync Endpoint is active.',
+        sheetId: SHEET_ID
+      }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'error', message: String(err) }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
 }

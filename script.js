@@ -717,6 +717,7 @@ function setLanguage(lang) {
   if (typeof renderChatQuickReplies === 'function') renderChatQuickReplies();
   if (typeof renderLearningHub === 'function') renderLearningHub();
   if (typeof renderStudentPortal === 'function') renderStudentPortal();
+  if (typeof renderAdminUI === 'function') renderAdminUI();
   requestAnimationFrame(recalcOpenAccordions);
 }
 
