@@ -1341,11 +1341,18 @@ section {
 
 .cta-box {
   border-radius: var(--radius-lg);
-  padding: 3rem 2.2rem;
-  text-align: center;
+  padding: 2.8rem 2.4rem;
   background: var(--accent-soft);
   border: var(--card-border-width) solid var(--border-hover);
   box-shadow: var(--glow);
+}
+
+.cta-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 32px;
+  align-items: center;
+  text-align: left;
 }
 
 .cta-box h2 {
@@ -1355,19 +1362,91 @@ section {
 
 .cta-box p {
   color: var(--text-secondary);
-  max-width: 640px;
-  margin: 0 auto 28px;
-  font-size: 1.03rem;
+  max-width: 600px;
+  margin-bottom: 24px;
+  font-size: 1.02rem;
 }
 
 .course-meta-bar {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px 28px;
-  margin-bottom: 28px;
+  gap: 12px 24px;
+  margin-bottom: 26px;
   font-size: 0.92rem;
   color: var(--text-primary);
+}
+
+.cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.qr-card {
+  background: var(--bg-card-solid);
+  border: var(--card-border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 22px 18px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.qr-frame {
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+  margin-bottom: 14px;
+  display: inline-block;
+}
+
+.qr-frame img {
+  display: block;
+  width: 172px;
+  height: 172px;
+  image-rendering: pixelated;
+}
+
+.qr-title {
+  font-size: 1rem;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+}
+
+.qr-url {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  word-break: break-all;
+  margin-bottom: 14px !important;
+}
+
+.qr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .cta-layout {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .cta-box p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .course-meta-bar,
+  .cta-buttons {
+    justify-content: center;
+  }
 }
 
 /* =========================================

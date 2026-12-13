@@ -176,6 +176,10 @@ const translations = {
     metaInstructor: '<strong>ผู้สอน:</strong> [ระบุชื่อผู้สอน / ภาควิชา]',
     ctaBtn1: 'ลงทะเบียนความสนใจ / ติดต่อผู้สอน',
     ctaBtn2: 'ทบทวนแผนการเรียน',
+    qrTitle: 'สแกนเพื่อเปิดบนมือถือ',
+    qrCopyBtn: 'คัดลอกลิงก์',
+    qrCopiedBtn: 'คัดลอกแล้ว ✓',
+    qrDownloadBtn: 'ดาวน์โหลด QR',
     footerBrandTitle: 'การพัฒนาเว็บไซต์ทางธุรกิจ ด้วย AI Vibecode',
     footerBrandSub: '[ชื่อคณะ / สถาบันการศึกษา หรือ องค์กรของคุณ]',
     copyright: '© 2026 รายวิชา การพัฒนาเว็บไซต์ทางธุรกิจ ด้วย AI Vibecode • โครงสร้างแยกไฟล์ (HTML / CSS / JS)',
@@ -384,6 +388,10 @@ const translations = {
     metaInstructor: '<strong>Instructor:</strong> [Instructor Name / Department]',
     ctaBtn1: 'Register Interest / Contact Instructor',
     ctaBtn2: 'Review Course Syllabus',
+    qrTitle: 'Scan to Open on Mobile',
+    qrCopyBtn: 'Copy URL',
+    qrCopiedBtn: 'Copied ✓',
+    qrDownloadBtn: 'Download QR',
     footerBrandTitle: 'Business Website Development with AI Vibecode',
     footerBrandSub: '[Your Faculty / University or Organization Name]',
     copyright: '© 2026 Business Website Development with AI Vibecode • Modular Structure (HTML / CSS / JS)',
@@ -780,6 +788,32 @@ function openProjectModal(index) {
 
 function closeModal(id) {
   document.getElementById(id).classList.remove('open');
+}
+
+function copyWebsiteUrl() {
+  const siteUrl = 'https://5810121076thairt.github.io/businessaivibecoding/';
+  const btn = document.getElementById('copyUrlBtn');
+  const dict = translations[currentLang];
+
+  const onCopied = () => {
+    if (!btn) return;
+    btn.textContent = dict.qrCopiedBtn;
+    setTimeout(() => {
+      btn.textContent = translations[currentLang].qrCopyBtn;
+    }, 1800);
+  };
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(siteUrl).then(onCopied).catch(onCopied);
+  } else {
+    const tmp = document.createElement('input');
+    tmp.value = siteUrl;
+    document.body.appendChild(tmp);
+    tmp.select();
+    document.execCommand('copy');
+    document.body.removeChild(tmp);
+    onCopied();
+  }
 }
 
 document.querySelectorAll('.modal-backdrop').forEach(backdrop => {

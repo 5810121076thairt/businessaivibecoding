@@ -774,27 +774,42 @@
     </section>
 
     <!-- =========================================
-         CTA & Course Info
+         CTA, Course Info & QR Code
          ========================================= -->
     <section id="contact">
       <div class="container reveal">
-        <div class="cta-box">
-          <span class="section-tag">Ready to Build?</span>
-          <h2 data-i18n="ctaTitle">พร้อมเปลี่ยนไอเดียธุรกิจให้เป็นเว็บไซต์จริงหรือยัง?</h2>
-          <p data-i18n="ctaDesc">
-            เริ่มต้นเรียนรู้ทักษะการสร้างเว็บไซต์ทางธุรกิจด้วย AI Vibecode
-            สอบถามรายละเอียดตารางเรียน แผนการสอน หรือแจ้งความสนใจลงทะเบียนได้ทันที
-          </p>
+        <div class="cta-box cta-layout">
+          <div class="cta-content">
+            <span class="section-tag">Ready to Build?</span>
+            <h2 data-i18n="ctaTitle">พร้อมเปลี่ยนไอเดียธุรกิจให้เป็นเว็บไซต์จริงหรือยัง?</h2>
+            <p data-i18n="ctaDesc">
+              เริ่มต้นเรียนรู้ทักษะการสร้างเว็บไซต์ทางธุรกิจด้วย AI Vibecode
+              สอบถามรายละเอียดตารางเรียน แผนการสอน หรือแจ้งความสนใจลงทะเบียนได้ทันที
+            </p>
 
-          <div class="course-meta-bar">
-            <span data-i18n-html="metaCode"><strong>รหัสวิชา:</strong> [ระบุรหัสวิชา เช่น BUS-301]</span>
-            <span data-i18n-html="metaCredit"><strong>หน่วยกิต:</strong> [เช่น 3 (2-2-5)]</span>
-            <span data-i18n-html="metaInstructor"><strong>ผู้สอน:</strong> [ระบุชื่อผู้สอน / ภาควิชา]</span>
+            <div class="course-meta-bar">
+              <span data-i18n-html="metaCode"><strong>รหัสวิชา:</strong> [ระบุรหัสวิชา เช่น BUS-301]</span>
+              <span data-i18n-html="metaCredit"><strong>หน่วยกิต:</strong> [เช่น 3 (2-2-5)]</span>
+              <span data-i18n-html="metaInstructor"><strong>ผู้สอน:</strong> [ระบุชื่อผู้สอน / ภาควิชา]</span>
+            </div>
+
+            <div class="cta-buttons">
+              <button class="btn btn-primary" onclick="openRegisterModal()" data-i18n="ctaBtn1">ลงทะเบียนความสนใจ / ติดต่อผู้สอน</button>
+              <a href="#syllabus" class="btn btn-secondary" data-i18n="ctaBtn2">ทบทวนแผนการเรียน</a>
+            </div>
           </div>
 
-          <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
-            <button class="btn btn-primary" onclick="openRegisterModal()" data-i18n="ctaBtn1">ลงทะเบียนความสนใจ / ติดต่อผู้สอน</button>
-            <a href="#syllabus" class="btn btn-secondary" data-i18n="ctaBtn2">ทบทวนแผนการเรียน</a>
+          <!-- Scannable Website QR Code Card -->
+          <div class="qr-card">
+            <div class="qr-frame">
+              <img src="images/website-qr.png" alt="QR Code สำหรับสแกนเข้าสู่เว็บไซต์รายวิชา" width="180" height="180" loading="lazy" />
+            </div>
+            <h3 class="qr-title" data-i18n="qrTitle">สแกนเพื่อเปิดบนมือถือ</h3>
+            <p class="qr-url">5810121076thairt.github.io/businessaivibecoding</p>
+            <div class="qr-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="copyUrlBtn" onclick="copyWebsiteUrl()" data-i18n="qrCopyBtn">คัดลอกลิงก์</button>
+              <a href="images/website-qr.png" download="ai-vibecode-website-qr.png" class="btn btn-primary btn-sm" data-i18n="qrDownloadBtn">ดาวน์โหลด QR</a>
+            </div>
           </div>
         </div>
       </div>
