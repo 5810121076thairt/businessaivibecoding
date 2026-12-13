@@ -214,6 +214,7 @@ const translations = {
     chatTitle: 'ผู้ช่วยถาม-ตอบรายวิชา',
     chatStatus: 'Offline • ข้อมูลเฉพาะในเว็บไซต์นี้',
     chatResetTitle: 'เริ่มสนทนาใหม่',
+    chatExportTitle: 'ดาวน์โหลดประวัติถาม-ตอบ (.csv)',
     chatPlaceholder: 'พิมพ์คำถามเกี่ยวกับรายวิชานี้...',
     hubTitle: 'ระบบ <span class="gradient-text">แบบฝึกหัด ใบงาน และแบบทดสอบ</span>',
     hubSubtitle: 'ฝึกปฏิบัติครบทั้ง 6 บทเรียน บันทึกใบงาน และทำแบบทดสอบวัดผล พร้อมติดตามความก้าวหน้าทั้งหมดอัตโนมัติ (บันทึกในเครื่องแบบ Offline)',
@@ -433,6 +434,7 @@ const translations = {
     chatTitle: 'Course Q&A Assistant',
     chatStatus: 'Offline • Website content only',
     chatResetTitle: 'Reset conversation',
+    chatExportTitle: 'Export Q&A history (.csv)',
     chatPlaceholder: 'Ask a question about this course...',
     hubTitle: 'Interactive <span class="gradient-text">Exercises, Worksheets & Quiz</span>',
     hubSubtitle: 'Complete all 6 module exercises, save practical business worksheets, take the 10-question assessment, and track your full progress offline.',
@@ -1016,6 +1018,42 @@ const chatKnowledgeBase = [
   }
 ];
 
+const CHAT_LOGS_STORAGE_KEY = 'vibecode-chatbot-logs-v1';
+
+function loadChatLogs() {
+  try {
+    const raw = localStorage.getItem(CHAT_LOGS_STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) { /* ignore */ }
+  return [];
+}
+
+let chatLogs = loadChatLogs();
+
+function saveChatLogs() {
+  try {
+    localStorage.setItem(CHAT_LOGS_STORAGE_KEY, JSON.stringify(chatLogs));
+  } catch (e) { /* ignore */ }
+}
+
+function exportChatLogsCsv() {
+  if (!chatLogs.length) return;
+  const headers = ['Timestamp', 'Language', 'StudentID', 'Question', 'Answer', 'Status'];
+  const rows = chatLogs.map(r => [
+    r.timestamp, r.language, r.studentId || '', r.question, r.answer, r.matched ? 'Answered' : 'OutOfScope'
+  ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
+  const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'chatbot-qa-logs.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
 function toggleChatbot(forceState) {
   const panel = document.getElementById('chatbotPanel');
   const isOpen = typeof forceState === 'boolean' ? forceState : !panel.classList.contains('open');
@@ -1051,20 +1089,28 @@ function renderChatQuickReplies() {
   });
 }
 
-function initChatMessages() {
+function initChatMessages(skipRestore = false) {
   const msgs = document.getElementById('chatbotMessages');
   msgs.innerHTML = '';
   appendChatMessage(chatWelcome[currentLang], 'bot');
+  if (!skipRestore && chatLogs.length) {
+    // Restore up to last 6 saved Q&A exchanges
+    const recent = chatLogs.slice(0, 6).reverse();
+    recent.forEach(item => {
+      appendChatMessage(item.question, 'user');
+      appendChatMessage(item.answer, 'bot');
+    });
+  }
   renderChatQuickReplies();
 }
 
 function resetChat() {
-  initChatMessages();
+  initChatMessages(true);
 }
 
 function findOfflineAnswer(query) {
   const q = query.toLowerCase().trim();
-  if (!q) return chatOutOfScope[currentLang];
+  if (!q) return { answer: chatOutOfScope[currentLang], matched: false };
 
   let bestEntry = null;
   let bestScore = 0;
@@ -1073,7 +1119,6 @@ function findOfflineAnswer(query) {
     let score = 0;
     for (const kw of entry.keywords) {
       if (q.includes(kw.toLowerCase())) {
-        // Longer keyword phrases carry higher specificity
         score += kw.length >= 6 ? 3 : 2;
       }
     }
@@ -1083,14 +1128,51 @@ function findOfflineAnswer(query) {
     }
   }
 
-  return bestEntry ? bestEntry[currentLang] : chatOutOfScope[currentLang];
+  return bestEntry
+    ? { answer: bestEntry[currentLang], matched: true }
+    : { answer: chatOutOfScope[currentLang], matched: false };
+}
+
+function recordChatExchange(question, answer, matched) {
+  const studentId = (typeof portalState !== 'undefined' && portalState.profile && portalState.profile.studentId)
+    ? portalState.profile.studentId
+    : '';
+
+  const entry = {
+    type: 'chatbot',
+    timestamp: new Date().toLocaleString(),
+    language: currentLang,
+    studentId,
+    question,
+    answer,
+    matched,
+    synced: false
+  };
+
+  chatLogs.unshift(entry);
+  if (chatLogs.length > 100) chatLogs.pop();
+  saveChatLogs();
+
+  // Auto-sync to Google Sheet in background if Web App URL is configured
+  if (typeof getGasWebAppUrl === 'function' && typeof postToGas === 'function') {
+    const url = getGasWebAppUrl();
+    if (url) {
+      postToGas(url, entry).then(ok => {
+        if (ok) {
+          entry.synced = true;
+          saveChatLogs();
+        }
+      });
+    }
+  }
 }
 
 function handleChatQuery(text) {
   const trimmed = text.trim();
   if (!trimmed) return;
   appendChatMessage(trimmed, 'user');
-  const answer = findOfflineAnswer(trimmed);
+  const { answer, matched } = findOfflineAnswer(trimmed);
+  recordChatExchange(trimmed, answer, matched);
   setTimeout(() => {
     appendChatMessage(answer, 'bot');
   }, 180);

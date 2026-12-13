@@ -27,6 +27,10 @@ const SHEET_CONFIG = {
   assignment: {
     name: 'Assignments',
     headers: ['Timestamp', 'Student ID', 'Full Name', 'Assignment', 'Submission URL', 'Description']
+  },
+  chatbot: {
+    name: 'ChatbotLogs',
+    headers: ['Timestamp', 'Language', 'Student ID', 'Question', 'Answer', 'Status']
   }
 };
 
@@ -84,6 +88,15 @@ function doPost(e) {
         data.url || '',
         data.description || ''
       ]);
+    } else if (type === 'chatbot') {
+      sheet.appendRow([
+        now,
+        data.language || 'th',
+        data.studentId || '',
+        data.question || '',
+        data.answer || '',
+        data.matched ? 'Answered' : 'OutOfScope'
+      ]);
     }
 
     return ContentService
@@ -124,7 +137,8 @@ function doGet(e) {
           sheetId: SHEET_ID,
           students: readSheetRows(ss, 'Students'),
           attendance: readSheetRows(ss, 'Attendance'),
-          assignments: readSheetRows(ss, 'Assignments')
+          assignments: readSheetRows(ss, 'Assignments'),
+          chatbot: readSheetRows(ss, 'ChatbotLogs')
         }))
         .setMimeType(ContentService.MimeType.JSON);
     }

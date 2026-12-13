@@ -10,7 +10,8 @@ let adminReportData = {
   source: 'local', // 'sheet' | 'local'
   students: [],
   attendance: [],
-  assignments: []
+  assignments: [],
+  chatbot: []
 };
 
 const adminUI = {
@@ -27,10 +28,12 @@ const adminUI = {
     statStudents: 'ลงทะเบียนนักศึกษา',
     statAttendance: 'เช็คชื่อเข้าเรียน',
     statAssignments: 'ส่งงาน / โปรเจกต์',
+    statChatbot: 'ถาม-ตอบแชตบอต',
     tabStudents: 'รายชื่อลงทะเบียน',
     tabAttendance: 'รายงานเช็คชื่อ',
     tabAssignments: 'รายงานส่งงาน',
-    searchPh: 'ค้นหา รหัสนักศึกษา, ชื่อ, หมู่เรียน...',
+    tabChatbot: 'ประวัติแชตบอต',
+    searchPh: 'ค้นหา รหัสนักศึกษา, ชื่อ, คำถาม...',
     refreshBtn: 'รีเฟรชข้อมูล',
     exportBtn: 'ส่งออก CSV',
     logoutBtn: 'ออกจากระบบ',
@@ -41,7 +44,8 @@ const adminUI = {
     headers: {
       students: ['วัน-เวลา', 'รหัสนักศึกษา', 'ชื่อ - นามสกุล', 'หมู่เรียน/สาขา', 'อีเมล', 'ติดต่อ'],
       attendance: ['วัน-เวลา', 'รหัสนักศึกษา', 'ชื่อ - นามสกุล', 'ครั้งที่เรียน', 'สถานะ', 'หมายเหตุ'],
-      assignments: ['วัน-เวลา', 'รหัสนักศึกษา', 'ชื่อ - นามสกุล', 'ชื่องาน', 'ลิงก์ผลงาน', 'รายละเอียด']
+      assignments: ['วัน-เวลา', 'รหัสนักศึกษา', 'ชื่อ - นามสกุล', 'ชื่องาน', 'ลิงก์ผลงาน', 'รายละเอียด'],
+      chatbot: ['วัน-เวลา', 'ภาษา', 'รหัสนักศึกษา', 'คำถาม', 'คำตอบ', 'สถานะ']
     }
   },
   en: {
@@ -57,10 +61,12 @@ const adminUI = {
     statStudents: 'Registered Students',
     statAttendance: 'Attendance Logs',
     statAssignments: 'Assignments Submitted',
+    statChatbot: 'Chatbot Q&A Logs',
     tabStudents: 'Registrations',
     tabAttendance: 'Attendance',
     tabAssignments: 'Assignments',
-    searchPh: 'Search by Student ID, Name, Section...',
+    tabChatbot: 'Chatbot Q&A',
+    searchPh: 'Search by Student ID, Name, Question...',
     refreshBtn: 'Refresh',
     exportBtn: 'Export CSV',
     logoutBtn: 'Logout',
@@ -71,7 +77,8 @@ const adminUI = {
     headers: {
       students: ['Timestamp', 'Student ID', 'Full Name', 'Section / Major', 'Email', 'Contact'],
       attendance: ['Timestamp', 'Student ID', 'Full Name', 'Session', 'Status', 'Note'],
-      assignments: ['Timestamp', 'Student ID', 'Full Name', 'Assignment', 'Submission URL', 'Description']
+      assignments: ['Timestamp', 'Student ID', 'Full Name', 'Assignment', 'Submission URL', 'Description'],
+      chatbot: ['Timestamp', 'Lang', 'Student ID', 'Question', 'Answer', 'Status']
     }
   }
 };
@@ -126,9 +133,13 @@ function switchAdminTab(tab) {
 
 function collectLocalFallbackData() {
   const logs = (typeof portalState !== 'undefined' && portalState.logs) ? portalState.logs : [];
+  const cLogs = (typeof chatLogs !== 'undefined' && Array.isArray(chatLogs)) ? chatLogs : [];
   const students = [];
   const attendance = [];
   const assignments = [];
+  const chatbot = cLogs.map(c => [
+    c.timestamp, c.language, c.studentId || '-', c.question, c.answer, c.matched ? 'Answered' : 'OutOfScope'
+  ]);
 
   logs.forEach(item => {
     if (item.type === 'student') {
@@ -140,7 +151,7 @@ function collectLocalFallbackData() {
     }
   });
 
-  return { source: 'local', students, attendance, assignments };
+  return { source: 'local', students, attendance, assignments, chatbot };
 }
 
 async function loadAdminReportData() {
@@ -156,11 +167,15 @@ async function loadAdminReportData() {
       if (res.ok) {
         const json = await res.json();
         if (json.status === 'ok' && Array.isArray(json.students)) {
+          const localCLogs = (typeof chatLogs !== 'undefined' && Array.isArray(chatLogs))
+            ? chatLogs.map(c => [c.timestamp, c.language, c.studentId || '-', c.question, c.answer, c.matched ? 'Answered' : 'OutOfScope'])
+            : [];
           adminReportData = {
             source: 'sheet',
             students: json.students || [],
             attendance: json.attendance || [],
-            assignments: json.assignments || []
+            assignments: json.assignments || [],
+            chatbot: Array.isArray(json.chatbot) ? json.chatbot : localCLogs
           };
           updateAdminDashboard();
           return;
@@ -182,6 +197,8 @@ function updateAdminDashboard() {
   document.getElementById('admCountStudents').textContent = adminReportData.students.length;
   document.getElementById('admCountAttendance').textContent = adminReportData.attendance.length;
   document.getElementById('admCountAssignments').textContent = adminReportData.assignments.length;
+  const cEl = document.getElementById('admCountChatbot');
+  if (cEl) cEl.textContent = (adminReportData.chatbot || []).length;
 
   const srcEl = document.getElementById('adminDataSource');
   if (srcEl) {
@@ -272,9 +289,11 @@ function renderAdminUI() {
     admStatStLbl: ui.statStudents,
     admStatAttLbl: ui.statAttendance,
     admStatAsgLbl: ui.statAssignments,
+    admStatChatLbl: ui.statChatbot,
     admTabStBtn: ui.tabStudents,
     admTabAttBtn: ui.tabAttendance,
     admTabAsgBtn: ui.tabAssignments,
+    admTabChatBtn: ui.tabChatbot,
     admRefreshBtn: ui.refreshBtn,
     admExportBtn: ui.exportBtn,
     admLogoutBtn: ui.logoutBtn

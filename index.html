@@ -1157,6 +1157,7 @@
         </div>
       </div>
       <div class="chatbot-header-actions">
+        <button class="chatbot-hdr-btn" onclick="exportChatLogsCsv()" data-i18n-title="chatExportTitle" title="ดาวน์โหลดประวัติถาม-ตอบ (.csv)" aria-label="Export chat logs">↓</button>
         <button class="chatbot-hdr-btn" onclick="resetChat()" data-i18n-title="chatResetTitle" title="เริ่มสนทนาใหม่" aria-label="Reset chat">↻</button>
         <button class="chatbot-hdr-btn" onclick="toggleChatbot(false)" aria-label="Close chat">✕</button>
       </div>
@@ -1238,7 +1239,7 @@
         <div id="adminDataSource" class="admin-source-note"></div>
 
         <!-- Summary Stats -->
-        <div class="progress-stats-grid" style="margin-bottom:16px;">
+        <div class="progress-stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom:16px;">
           <div class="progress-stat-box">
             <span id="admStatStLbl">ลงทะเบียนนักศึกษา</span>
             <strong id="admCountStudents">0</strong>
@@ -1251,6 +1252,10 @@
             <span id="admStatAsgLbl">ส่งงาน / โปรเจกต์</span>
             <strong id="admCountAssignments">0</strong>
           </div>
+          <div class="progress-stat-box">
+            <span id="admStatChatLbl">ถาม-ตอบแชตบอต</span>
+            <strong id="admCountChatbot">0</strong>
+          </div>
         </div>
 
         <!-- Report Tabs + Search -->
@@ -1259,6 +1264,7 @@
             <button type="button" class="seg-btn active" data-admin-tab="students" id="admTabStBtn" onclick="switchAdminTab('students')">รายชื่อลงทะเบียน</button>
             <button type="button" class="seg-btn" data-admin-tab="attendance" id="admTabAttBtn" onclick="switchAdminTab('attendance')">รายงานเช็คชื่อ</button>
             <button type="button" class="seg-btn" data-admin-tab="assignments" id="admTabAsgBtn" onclick="switchAdminTab('assignments')">รายงานส่งงาน</button>
+            <button type="button" class="seg-btn" data-admin-tab="chatbot" id="admTabChatBtn" onclick="switchAdminTab('chatbot')">ประวัติแชตบอต</button>
           </div>
           <input type="search" id="adminSearchInput" class="admin-search" placeholder="ค้นหา..." />
         </div>
@@ -1274,9 +1280,9 @@
     </div>
   </div>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
   <script src="learning-hub.js?v=2"></script>
   <script src="student-portal.js?v=2"></script>
-  <script src="admin-report.js?v=1"></script>
+  <script src="admin-report.js?v=2"></script>
 </body>
 </html>
