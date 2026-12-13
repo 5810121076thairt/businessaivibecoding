@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark" data-template="modern-tech">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>รายวิชา การพัฒนาเว็บไซต์ทางธุรกิจ ด้วย AI Vibecode</title>
+  <meta name="description" content="รายวิชา การพัฒนาเว็บไซต์ทางธุรกิจ ด้วย AI Vibecode — เปลี่ยนไอเดียธุรกิจให้เป็นเว็บไซต์ที่ใช้งานได้จริงอย่างรวดเร็วด้วยแนวคิด Vibe Coding" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background Decorative Glows -->
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+
+  <!-- =========================================
+       Sticky Header: Preferences Utility Bar + Navbar
+       ========================================= -->
+  <header class="site-header">
+    <!-- Preferences Toolbar: Template | Font Size | Day/Night | TH/EN -->
+    <div class="utility-bar">
+      <div class="container utility-inner">
+        <!-- Template Selector -->
+        <div class="utility-group">
+          <span class="utility-label" data-i18n="tplLabel">เทมเพลต:</span>
+          <div class="segmented-switch" role="group" aria-label="Website template selector">
+            <button class="seg-btn" data-template-btn="modern-tech" onclick="applyTemplate('modern-tech')" data-i18n="tplModern">Modern Tech</button>
+            <button class="seg-btn" data-template-btn="corporate" onclick="applyTemplate('corporate')" data-i18n="tplCorporate">ธุรกิจทางการ</button>
+            <button class="seg-btn" data-template-btn="creative" onclick="applyTemplate('creative')" data-i18n="tplCreative">ครีเอทีฟ</button>
+          </div>
+        </div>
+
+        <!-- Font Size + Theme + Language -->
+        <div class="utility-group">
+          <!-- Font Size Scaler -->
+          <span class="utility-label" data-i18n="fontLabel">ขนาดอักษร:</span>
+          <div class="font-control" role="group" aria-label="Font size controls">
+            <button class="font-btn" id="fontDecBtn" onclick="adjustFontSize(-1)" aria-label="Decrease font size">A-</button>
+            <button class="font-indicator" id="fontIndicator" onclick="resetFontSize()" data-i18n-title="fontResetTitle" title="คลิกเพื่อรีเซ็ตเป็นขนาดปกติ (100%)">100%</button>
+            <button class="font-btn" id="fontIncBtn" onclick="adjustFontSize(1)" aria-label="Increase font size">A+</button>
+          </div>
+
+          <!-- Day / Night Switcher -->
+          <div class="segmented-switch" role="group" aria-label="Day and Night mode">
+            <button class="seg-btn" data-theme-btn="light" onclick="applyTheme('light')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+              <span data-i18n="modeDay">กลางวัน</span>
+            </button>
+            <button class="seg-btn" data-theme-btn="dark" onclick="applyTheme('dark')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+              <span data-i18n="modeNight">กลางคืน</span>
+            </button>
+          </div>
+
+          <!-- Language Switcher (TH / EN) -->
+          <div class="segmented-switch" role="group" aria-label="Language selector">
+            <button class="seg-btn" data-lang-btn="th" onclick="setLanguage('th')">ไทย</button>
+            <button class="seg-btn" data-lang-btn="en" onclick="setLanguage('en')">EN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <div class="navbar">
+      <div class="container nav-inner">
+        <a href="#top" class="brand">
+          <span class="brand-icon">AI</span>
+          <span>
+            AI Vibecode Web
+            <span class="brand-sub" data-i18n="brandSub">การพัฒนาเว็บไซต์ทางธุรกิจ</span>
+          </span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about" data-i18n="navAbout">เกี่ยวกับวิชา</a></li>
+          <li><a href="#outcomes" data-i18n="navOutcomes">สิ่งที่จะได้เรียนรู้</a></li>
+          <li><a href="#syllabus" data-i18n="navSyllabus">เนื้อหาหลักสูตร</a></li>
+          <li><a href="#tools" data-i18n="navTools">เครื่องมือ AI</a></li>
+          <li><a href="#projects" data-i18n="navProjects">โปรเจกต์ตัวอย่าง</a></li>
+          <li><a href="#faq" data-i18n="navFaq">FAQ</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="btn btn-primary btn-sm nav-cta-desktop" onclick="openRegisterModal()" data-i18n="navCta">
+            ลงทะเบียน / สอบถาม
+          </button>
+
+          <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <nav class="mobile-menu" id="mobileMenu">
+        <a href="#about" onclick="closeMobileMenu()" data-i18n="navAbout">เกี่ยวกับวิชา</a>
+        <a href="#outcomes" onclick="closeMobileMenu()" data-i18n="navOutcomes">สิ่งที่จะได้เรียนรู้</a>
+        <a href="#syllabus" onclick="closeMobileMenu()" data-i18n="navSyllabus">เนื้อหาหลักสูตร</a>
+        <a href="#tools" onclick="closeMobileMenu()" data-i18n="navTools">เครื่องมือ AI</a>
+        <a href="#projects" onclick="closeMobileMenu()" data-i18n="navProjects">โปรเจกต์ตัวอย่าง</a>
+        <a href="#faq" onclick="closeMobileMenu()" data-i18n="navFaq">FAQ</a>
+        <button class="btn btn-primary btn-sm" style="margin-top:6px;" onclick="closeMobileMenu(); openRegisterModal();" data-i18n="navCta">
+          ลงทะเบียน / สอบถาม
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =========================================
+         Hero Section
+         ========================================= -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            <span data-i18n="heroBadge">รายวิชายุคใหม่ • เน้นลงมือทำจริง (Hands-on Workshop)</span>
+          </div>
+          <h1 data-i18n-html="heroTitle">
+            การพัฒนาเว็บไซต์ทางธุรกิจ<br />
+            ด้วย <span class="gradient-text">AI Vibecode</span>
+          </h1>
+          <p class="hero-desc" data-i18n-html="heroDesc">
+            เปลี่ยนไอเดียธุรกิจให้กลายเป็นเว็บไซต์ที่สวยงาม น่าเชื่อถือ และใช้งานได้จริงอย่างรวดเร็ว
+            ด้วยแนวคิด <strong>Vibe Coding</strong> — สื่อสาร กำกับ และปรับแต่งงานร่วมกับ AI
+            โดยไม่ต้องเริ่มเขียนโค้ดจากศูนย์
+          </p>
+          <div class="hero-cta">
+            <a href="#syllabus" class="btn btn-primary">
+              <span data-i18n="heroCta1">สำรวจแผนการเรียน</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#projects" class="btn btn-secondary" data-i18n="heroCta2">ดูตัวอย่างโปรเจกต์</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong data-i18n="stat1Title">6 Modules</strong>
+              <span data-i18n="stat1Desc">ครบตั้งแต่ไอเดียถึง Deploy จริง</span>
+            </div>
+            <div class="stat-item">
+              <strong data-i18n="stat2Title">100% ปฏิบัติ</strong>
+              <span data-i18n="stat2Desc">ได้เว็บไซต์ธุรกิจเป็นของตัวเอง</span>
+            </div>
+            <div class="stat-item">
+              <strong data-i18n="stat3Title">0 พื้นฐานโค้ด</strong>
+              <span data-i18n="stat3Desc">ไม่เคยเขียนโปรแกรมก็เรียนได้</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Vibecode Preview Card -->
+        <div class="vibe-window">
+          <div class="window-bar">
+            <div class="window-dots">
+              <span class="dot-r"></span>
+              <span class="dot-y"></span>
+              <span class="dot-g"></span>
+            </div>
+            <span class="window-title">AI Vibecode Studio • Live Concept</span>
+          </div>
+          <div class="vibe-body">
+            <div class="vibe-tabs" role="tablist">
+              <button class="vibe-tab active" data-preset="cafe" data-i18n="vibeTabCafe">ร้านคาเฟ่</button>
+              <button class="vibe-tab" data-preset="agency" data-i18n="vibeTabAgency">บริษัทที่ปรึกษา</button>
+              <button class="vibe-tab" data-preset="product" data-i18n="vibeTabProduct">เปิดตัวสินค้า</button>
+            </div>
+
+            <div class="prompt-box">
+              <div class="prompt-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                <span data-i18n="vibePromptLabel">Prompt ที่สั่ง AI</span>
+              </div>
+              <div class="prompt-text" id="vibePromptText"></div>
+            </div>
+
+            <div class="preview-output" id="vibeOutput">
+              <div class="preview-img-wrap">
+                <img id="vibeOutImg" src="images/project-cafe.jpg" alt="Website preview" />
+              </div>
+              <span class="preview-tag" data-i18n="vibeOutTag">✓ สร้างโครงสร้างเว็บพร้อมใช้งานในไม่กี่นาที</span>
+              <h4 id="vibeOutTitle"></h4>
+              <p id="vibeOutDesc"></p>
+              <div class="preview-chips" id="vibeOutChips"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         About & AI Vibecode Overview
+         ========================================= -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Course Overview</span>
+          <h2 class="section-title" data-i18n-html="aboutTitle">ทำไมต้องเรียน <span class="gradient-text">AI Vibecode</span> สำหรับธุรกิจ?</h2>
+          <p class="section-subtitle" data-i18n="aboutSubtitle">
+            ในยุคที่ AI สามารถเขียนโค้ดได้ภายในไม่กี่วินาที ทักษะที่สำคัญที่สุดไม่ใช่การท่องจำคำสั่ง
+            แต่คือการเข้าใจโจทย์ธุรกิจ ออกแบบประสบการณ์ผู้ใช้ และสั่งงาน AI ให้ได้ผลลัพธ์ระดับมืออาชีพ
+          </p>
+        </div>
+
+        <div class="grid-4 reveal">
+          <div class="card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            </div>
+            <h3 data-i18n="aboutC1Title">สร้างไวในไม่กี่ชั่วโมง</h3>
+            <p data-i18n="aboutC1Desc">ลดระยะเวลาการสร้างต้นแบบเว็บไซต์ (Rapid Prototyping) จากหลายสัปดาห์ให้เหลือเพียงไม่กี่ชั่วโมง</p>
+          </div>
+
+          <div class="card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"></path><path d="M18 20V4"></path><path d="M6 20v-4"></path></svg>
+            </div>
+            <h3 data-i18n="aboutC2Title">เน้นโจทย์ธุรกิจจริง</h3>
+            <p data-i18n="aboutC2Desc">ออกแบบโครงสร้างหน้าเว็บให้ตอบโจทย์การตลาด การสร้างความน่าเชื่อถือ และการปิดการขาย (Conversion)</p>
+          </div>
+
+          <div class="card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            </div>
+            <h3 data-i18n="aboutC3Title">ปรับแต่งได้อิสระ</h3>
+            <p data-i18n="aboutC3Desc">ไม่ติดกรอบเทมเพลตสำเร็จรูป สามารถสั่ง AI ปรับสี ฟอนต์ เลย์เอาต์ และลูกเล่นให้ตรงอัตลักษณ์แบรนด์</p>
+          </div>
+
+          <div class="card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            </div>
+            <h3 data-i18n="aboutC4Title">นำขึ้นออนไลน์ได้จริง</h3>
+            <p data-i18n="aboutC4Desc">เรียนรู้ขั้นตอนการนำเว็บไซต์ขึ้นโฮสติ้งฟรี (Deployment) พร้อมแชร์ลิงก์ให้ลูกค้าหรือผู้ใช้งานเข้าชมได้ทันที</p>
+          </div>
+        </div>
+
+        <div class="concept-banner reveal">
+          <div>
+            <span class="section-tag" style="margin-bottom:10px;">Vibe Coding Workflow</span>
+            <h3 style="font-size:1.55rem; margin-bottom:12px;" data-i18n="wfTitle">กระบวนการทำงานแบบ AI Vibecode</h3>
+            <p style="color:var(--text-secondary); margin-bottom:20px;" data-i18n="wfDesc">
+              ผู้เรียนจะได้ฝึกวงจรการทำงานจริงที่ผู้ประกอบการและนักพัฒนายุคใหม่ใช้
+              เริ่มจากการวิเคราะห์ลูกค้าและเป้าหมายธุรกิจ แล้วเปลี่ยนเป็นคำสั่ง (Prompt) ที่ชัดเจน
+              ตรวจสอบผลลัพธ์ และปรับปรุงซ้ำอย่างรวดเร็วจนพร้อมเผยแพร่
+            </p>
+            <div class="concept-steps">
+              <div class="concept-step"><span class="step-num">1</span> <span data-i18n="wfStep1">กำหนดเป้าหมายธุรกิจ & กลุ่มลูกค้าเป้าหมาย</span></div>
+              <div class="concept-step"><span class="step-num">2</span> <span data-i18n="wfStep2">ร่างโครงสร้างหน้าเว็บ & บรรยากาศแบรนด์ (Vibe)</span></div>
+              <div class="concept-step"><span class="step-num">3</span> <span data-i18n="wfStep3">สั่งงาน AI สร้างและปรับแต่ง HTML / CSS / JS</span></div>
+              <div class="concept-step"><span class="step-num">4</span> <span data-i18n="wfStep4">ทดสอบบนมือถือ & นำขึ้นออนไลน์ (Deploy)</span></div>
+            </div>
+          </div>
+          <div class="workflow-visual" style="margin-bottom:0;">
+            <img src="images/workflow-vibecode.jpg" alt="AI Vibecode Workflow Illustration" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         Learning Outcomes
+         ========================================= -->
+    <section id="outcomes">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Learning Outcomes</span>
+          <h2 class="section-title" data-i18n="outTitle">สิ่งที่ผู้เรียนจะได้รับหลังจบรายวิชา</h2>
+          <p class="section-subtitle" data-i18n="outSubtitle">ทักษะเชิงปฏิบัติที่นำไปต่อยอดสร้างเว็บไซต์ให้ธุรกิจของตนเองหรือรับงานได้ทันที</p>
+        </div>
+
+        <div class="grid-2 reveal">
+          <div class="card outcome-card">
+            <div class="outcome-num">01</div>
+            <div>
+              <h3 data-i18n="out1Title">วางโครงสร้างเว็บไซต์ธุรกิจได้อย่างเป็นระบบ</h3>
+              <p data-i18n="out1Desc">สามารถออกแบบโครงสร้างเนื้อหา (Information Architecture) สำหรับ Landing Page, เว็บไซต์องค์กร และหน้าแคตตาล็อกสินค้าให้สื่อสารได้ตรงจุด</p>
+            </div>
+          </div>
+
+          <div class="card outcome-card">
+            <div class="outcome-num">02</div>
+            <div>
+              <h3 data-i18n="out2Title">เชี่ยวชาญการเขียน Prompt เพื่อสร้างเว็บไซต์</h3>
+              <p data-i18n="out2Desc">ควบคุม AI Coding Assistant ให้สร้างโค้ด HTML, CSS และ JavaScript ที่สะอาด สวยงาม และตรงตามโทนสีและอัตลักษณ์ของแบรนด์</p>
+            </div>
+          </div>
+
+          <div class="card outcome-card">
+            <div class="outcome-num">03</div>
+            <div>
+              <h3 data-i18n="out3Title">ปรับแต่ง UX/UI และรองรับทุกขนาดหน้าจอ</h3>
+              <p data-i18n="out3Desc">ตรวจสอบความสวยงามบนทั้งคอมพิวเตอร์และสมาร์ตโฟน (Responsive Design) พร้อมเพิ่มลูกเล่น Interactive เช่น ฟอร์ม ป๊อปอัป และแอนิเมชัน</p>
+            </div>
+          </div>
+
+          <div class="card outcome-card">
+            <div class="outcome-num">04</div>
+            <div>
+              <h3 data-i18n="out4Title">แก้ไขปัญหาและนำเว็บไซต์ขึ้นออนไลน์ได้ด้วยตนเอง</h3>
+              <p data-i18n="out4Desc">สื่อสารกับ AI เพื่อตรวจสอบและแก้บั๊ก (Debugging) เชื่อมต่อช่องทางติดต่อธุรกิจ และ Deploy เว็บไซต์ขึ้นใช้งานจริงบนอินเทอร์เน็ต</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         Course Syllabus
+         ========================================= -->
+    <section id="syllabus">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Course Syllabus</span>
+          <h2 class="section-title" data-i18n="sylTitle">เนื้อหาหลักสูตร (6 Modules)</h2>
+          <p class="section-subtitle" data-i18n="sylSubtitle">คลิกแต่ละหัวข้อเพื่อดูรายละเอียดบทเรียนและกิจกรรม Workshop ภาคปฏิบัติ</p>
+        </div>
+
+        <div class="accordion reveal" id="syllabusAccordion">
+          <div class="syllabus-controls">
+            <button class="btn btn-secondary btn-sm" id="toggleAllSyllabus" data-i18n="expandAll">เปิดดูทั้งหมด</button>
+          </div>
+
+          <!-- Module 1 -->
+          <div class="accordion-item open">
+            <button class="accordion-header" aria-expanded="true">
+              <span class="accordion-title-wrap">
+                <span class="module-pill">Module 1</span>
+                <span data-i18n="m1Title">ปูพื้นฐานเว็บไซต์ทางธุรกิจ และแนวคิด AI Vibecode</span>
+              </span>
+              <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                <ul class="syllabus-list">
+                  <li data-i18n="m1l1">บทบาทของเว็บไซต์ในการสร้างความน่าเชื่อถือและยอดขายให้ธุรกิจยุคดิจิทัล</li>
+                  <li data-i18n="m1l2">ทำความรู้จักแนวคิด Vibe Coding: เปลี่ยนบทบาทจาก "คนพิมพ์โค้ด" เป็น "ผู้กำกับงาน AI"</li>
+                  <li data-i18n="m1l3">เข้าใจองค์ประกอบพื้นฐานของเว็บ (HTML, CSS, JavaScript) แบบภาพรวมโดยไม่ต้องท่องจำ</li>
+                  <li data-i18n="m1l4">การเตรียมเครื่องมือและสภาพแวดล้อมการทำงานสำหรับการเรียน</li>
+                </ul>
+                <span class="workshop-tag" data-i18n="m1w">Workshop: สร้างหน้าเว็บแนะนำธุรกิจหน้าแรกด้วย AI ภายใน 30 นาที</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Module 2 -->
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false">
+              <span class="accordion-title-wrap">
+                <span class="module-pill">Module 2</span>
+                <span data-i18n="m2Title">การวางโครงสร้างเนื้อหา (Wireframe) และ Brand Identity</span>
+              </span>
+              <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                <ul class="syllabus-list">
+                  <li data-i18n="m2l1">วิเคราะห์กลุ่มเป้าหมาย จุดขาย (USP) และเป้าหมายของหน้าเว็บ (Lead / Sales / Branding)</li>
+                  <li data-i18n="m2l2">โครงสร้าง Landing Page ที่เปลี่ยนผู้เข้าชมให้เป็นลูกค้า (Hero, Benefits, Social Proof, CTA)</li>
+                  <li data-i18n="m2l3">การเลือกชุดสี (Color Palette) ฟอนต์ภาษาไทย และ Mood & Tone ให้เหมาะกับประเภทธุรกิจ</li>
+                  <li data-i18n="m2l4">การใช้ AI ช่วยร่างข้อความการตลาด (Copywriting) และสร้างภาพประกอบสำหรับเว็บไซต์</li>
+                </ul>
+                <span class="workshop-tag" data-i18n="m2w">Workshop: ออกแบบแผนผังเว็บไซต์ (Blueprint) และชุดข้อความธุรกิจของตนเอง</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Module 3 -->
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false">
+              <span class="accordion-title-wrap">
+                <span class="module-pill">Module 3</span>
+                <span data-i18n="m3Title">เทคนิคการเขียน Prompt และลงมือสร้างเว็บด้วย AI Vibecode</span>
+              </span>
+              <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                <ul class="syllabus-list">
+                  <li data-i18n="m3l1">โครงสร้าง Prompt ที่ดีสำหรับการสั่งสร้างเว็บไซต์ (Role, Context, Design Style, Sections, Constraints)</li>
+                  <li data-i18n="m3l2">การทำงานแบบค่อยเป็นค่อยไป (Iterative Prompting) สั่งปรับแก้ทีละส่วนอย่างแม่นยำ</li>
+                  <li data-i18n="m3l3">การสร้างหลายส่วนสำคัญ: Navbar, Hero, แคตตาล็อกสินค้า/บริการ, ตารางราคา และ Footer</li>
+                  <li data-i18n="m3l4">วิธีอ่านและแก้ไขข้อความหรือรูปภาพในไฟล์ HTML ด้วยตนเองอย่างมั่นใจ</li>
+                </ul>
+                <span class="workshop-tag" data-i18n="m3w">Workshop: พัฒนาหน้าเว็บธุรกิจหลัก (index.html) เวอร์ชันแรก</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Module 4 -->
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false">
+              <span class="accordion-title-wrap">
+                <span class="module-pill">Module 4</span>
+                <span data-i18n="m4Title">การยกระดับ UX/UI, Responsive Design และลูกเล่น Interactive</span>
+              </span>
+              <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                <ul class="syllabus-list">
+                  <li data-i18n="m4l1">ตรวจสอบและปรับแต่งการแสดงผลบนมือถือ แท็บเล็ต และเดสก์ท็อป</li>
+                  <li data-i18n="m4l2">เพิ่มลูกเล่น JavaScript ด้วย AI เช่น Tab สินค้า, ปรับขนาดตัวอักษร, เปลี่ยน Template และโหมดกลางวัน/กลางคืน</li>
+                  <li data-i18n="m4l3">การปรับความเร็วในการโหลดและพื้นฐาน SEO เบื้องต้น (Title, Meta Description, Heading Structure)</li>
+                  <li data-i18n="m4l4">เทคนิคการแจ้งปัญหาให้ AI ช่วยแก้ไข (AI-Assisted Debugging)</li>
+                </ul>
+                <span class="workshop-tag" data-i18n="m4w">Workshop: อัปเกรดหน้าเว็บให้รองรับมือถือ 100% พร้อมลูกเล่นโต้ตอบผู้ใช้</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Module 5 -->
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false">
+              <span class="accordion-title-wrap">
+                <span class="module-pill">Module 5</span>
+                <span data-i18n="m5Title">การเชื่อมต่อเครื่องมือธุรกิจและการตลาดออนไลน์</span>
+              </span>
+              <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                <ul class="syllabus-list">
+                  <li data-i18n="m5l1">การเชื่อมต่อฟอร์มรับข้อมูลลูกค้า (Contact Form / Google Forms / Formspree)</li>
+                  <li data-i18n="m5l2">การฝังแผนที่ Google Maps และปุ่มติดต่อด่วน (Line OA, Facebook Messenger, โทรศัพท์)</li>
+                  <li data-i18n="m5l3">แนวทางการติดเครื่องมือวัดผลผู้เข้าชม (Google Analytics / Meta Pixel)</li>
+                  <li data-i18n="m5l4">ข้อควรระวังด้านความปลอดภัย ข้อมูลส่วนบุคคล (PDPA เบื้องต้น) และลิขสิทธิ์ภาพ/ฟอนต์</li>
+                </ul>
+                <span class="workshop-tag" data-i18n="m5w">Workshop: เชื่อมต่อช่องทางรับออเดอร์และฟอร์มติดต่อเข้ากับเว็บไซต์</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Module 6 -->
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false">
+              <span class="accordion-title-wrap">
+                <span class="module-pill">Module 6</span>
+                <span data-i18n="m6Title">การนำเว็บไซต์ขึ้นออนไลน์ (Deployment) และนำเสนอโปรเจกต์</span>
+              </span>
+              <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-content">
+                <ul class="syllabus-list">
+                  <li data-i18n="m6l1">รู้จักโดเมนเนม (Domain Name) และโฮสติ้งยุคใหม่</li>
+                  <li data-i18n="m6l2">ขั้นตอนการนำเว็บไซต์ขึ้นออนไลน์ฟรีด้วย GitHub Pages / Netlify / Vercel</li>
+                  <li data-i18n="m6l3">การตรวจสอบคุณภาพเว็บไซต์ก่อนเปิดตัว (Pre-launch Checklist)</li>
+                  <li data-i18n="m6l4">การนำเสนอผลงานเว็บไซต์ธุรกิจ (Final Project Pitching) และรับคำแนะนำเพื่อพัฒนาต่อ</li>
+                </ul>
+                <span class="workshop-tag" data-i18n="m6w">Final Project: เผยแพร่เว็บไซต์ธุรกิจจริงออนไลน์พร้อมลิงก์ใช้งาน</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         AI Tools & Tech Stack
+         ========================================= -->
+    <section id="tools">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Tools & Tech Stack</span>
+          <h2 class="section-title" data-i18n="toolsTitle">เครื่องมือและเทคโนโลยีที่ใช้ในรายวิชา</h2>
+          <p class="section-subtitle" data-i18n="toolsSubtitle">คัดสรรเครื่องมือที่ใช้งานง่าย มีเวอร์ชันฟรี และเป็นที่นิยมในวงการพัฒนาเว็บยุค AI</p>
+        </div>
+
+        <div class="tools-grid reveal">
+          <div class="card tool-card">
+            <span class="tool-badge">AI Coding</span>
+            <h3>AI Coding Assistants</h3>
+            <p data-i18n="tool1Desc">ผู้ช่วย AI สำหรับสร้างและปรับแก้โค้ดเว็บไซต์จากภาษาธรรมชาติ (Prompt-to-Code)</p>
+          </div>
+          <div class="card tool-card">
+            <span class="tool-badge">AI Creative</span>
+            <h3>AI Image & Copywriting</h3>
+            <p data-i18n="tool2Desc">เครื่องมือสร้างภาพประกอบ แบนเนอร์ ไอคอน และร่างคำโฆษณาที่เหมาะกับธุรกิจ</p>
+          </div>
+          <div class="card tool-card">
+            <span class="tool-badge">Web Core</span>
+            <h3>HTML5 / CSS3 / JS</h3>
+            <p data-i18n="tool3Desc">มาตรฐานเว็บไซต์สากลที่เปิดได้ทุกเบราว์เซอร์ น้ำหนักเบา และปรับแต่งได้เต็มที่</p>
+          </div>
+          <div class="card tool-card">
+            <span class="tool-badge">Hosting</span>
+            <h3>GitHub Pages / Vercel / Netlify</h3>
+            <p data-i18n="tool4Desc">แพลตฟอร์มนำเว็บไซต์ขึ้นออนไลน์ฟรี รวดเร็ว และรองรับ HTTPS อัตโนมัติ</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         Project Showcase
+         ========================================= -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Project Showcase</span>
+          <h2 class="section-title" data-i18n="projTitle">ตัวอย่างโปรเจกต์ที่สร้างได้จากรายวิชานี้</h2>
+          <p class="section-subtitle" data-i18n="projSubtitle">ตัวอย่างรูปแบบเว็บไซต์ธุรกิจที่ผู้เรียนสามารถสร้างและนำไปใช้งานได้จริง คลิกเพื่อดูรายละเอียด</p>
+        </div>
+
+        <div class="grid-4 reveal">
+          <!-- Project 1 -->
+          <div class="card project-card">
+            <div class="project-thumb">
+              <img src="images/project-cafe.jpg" alt="Café & Bakery Website" loading="lazy" />
+              <span class="project-category">F&B / Local Business</span>
+              <h3 data-i18n="p1Title">เว็บไซต์ร้านคาเฟ่ & เบเกอรี่</h3>
+            </div>
+            <div class="project-body">
+              <p data-i18n="p1Desc">นำเสนอเมนูซิกเนเจอร์ บรรยากาศร้าน รีวิวลูกค้า พร้อมปุ่มจองโต๊ะและแผนที่นำทาง</p>
+              <div class="project-tags">
+                <span>Menu Grid</span>
+                <span>Line OA</span>
+                <span>Google Maps</span>
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="openProjectModal(0)" data-i18n="viewProject">ดูรายละเอียดโปรเจกต์</button>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="card project-card">
+            <div class="project-thumb">
+              <img src="images/project-agency.jpg" alt="Consulting & Agency Website" loading="lazy" />
+              <span class="project-category">B2B / Service</span>
+              <h3 data-i18n="p2Title">เว็บไซต์เอเจนซี่ & ที่ปรึกษา</h3>
+            </div>
+            <div class="project-body">
+              <p data-i18n="p2Desc">สร้างภาพลักษณ์องค์กรที่น่าเชื่อถือ แสดงบริการ แพ็กเกจราคา ผลงานที่ผ่านมา และฟอร์มขอใบเสนอราคา</p>
+              <div class="project-tags">
+                <span>Corporate</span>
+                <span>Pricing Table</span>
+                <span>Lead Form</span>
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="openProjectModal(1)" data-i18n="viewProject">ดูรายละเอียดโปรเจกต์</button>
+            </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="card project-card">
+            <div class="project-thumb">
+              <img src="images/project-product.jpg" alt="Product Launch Landing Page" loading="lazy" />
+              <span class="project-category">E-Commerce / Launch</span>
+              <h3 data-i18n="p3Title">Landing Page เปิดตัวสินค้า</h3>
+            </div>
+            <div class="project-body">
+              <p data-i18n="p3Desc">หน้าขายสินค้าแบบหน้าเดียว (Sale Page) เน้นจุดเด่น โปรโมชัน รีวิวผู้ใช้จริง และปุ่มสั่งซื้อที่ชัดเจน</p>
+              <div class="project-tags">
+                <span>High Conversion</span>
+                <span>FAQ</span>
+                <span>Order CTA</span>
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="openProjectModal(2)" data-i18n="viewProject">ดูรายละเอียดโปรเจกต์</button>
+            </div>
+          </div>
+
+          <!-- Project 4 -->
+          <div class="card project-card">
+            <div class="project-thumb">
+              <img src="images/project-portfolio.jpg" alt="Freelancer Portfolio Website" loading="lazy" />
+              <span class="project-category">Personal Brand</span>
+              <h3 data-i18n="p4Title">พอร์ตโฟลิโอรับงานฟรีแลนซ์</h3>
+            </div>
+            <div class="project-body">
+              <p data-i18n="p4Desc">เว็บแนะนำตัวสำหรับผู้ให้บริการอิสระ เช่น ช่างภาพ นักออกแบบ หรือวิทยากร พร้อมตารางคิวและช่องทางติดต่องาน</p>
+              <div class="project-tags">
+                <span>Portfolio</span>
+                <span>Interactive</span>
+                <span>Booking</span>
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="openProjectModal(3)" data-i18n="viewProject">ดูรายละเอียดโปรเจกต์</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         Target Audience & Evaluation
+         ========================================= -->
+    <section id="evaluation">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Audience & Assessment</span>
+          <h2 class="section-title" data-i18n="evalSectionTitle">กลุ่มเป้าหมาย และเกณฑ์การประเมินผล</h2>
+        </div>
+
+        <div class="grid-2 reveal">
+          <div class="card">
+            <h3 data-i18n="audTitle">รายวิชานี้เหมาะกับใคร?</h3>
+            <p data-i18n="audSubtitle">ออกแบบมาให้เข้าถึงง่าย เน้นความเข้าใจธุรกิจและการประยุกต์ใช้ AI อย่างสร้างสรรค์</p>
+            <ul class="audience-list">
+              <li><span class="check-icon">✓</span> <span data-i18n="aud1">นักศึกษาสาขาบริหารธุรกิจ การตลาด ดิจิทัล หรือสาขาที่สนใจสร้างเว็บไซต์ด้วย AI</span></li>
+              <li><span class="check-icon">✓</span> <span data-i18n="aud2">ผู้ประกอบการ SME เจ้าของแบรนด์ หรือพ่อค้าแม่ค้าออนไลน์ที่อยากมีเว็บไซต์เป็นของตัวเอง</span></li>
+              <li><span class="check-icon">✓</span> <span data-i18n="aud3">ผู้ที่ไม่มีพื้นฐานการเขียนโปรแกรมมาก่อน แต่อยากสร้างเว็บได้จริงอย่างรวดเร็ว</span></li>
+              <li><span class="check-icon">✓</span> <span data-i18n="aud4">ผู้ที่ต้องการอัปสกิลการทำงานร่วมกับ AI เพื่อเพิ่มประสิทธิภาพและลดต้นทุน</span></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:20px;" data-i18n="evalTitle">สัดส่วนการวัดและประเมินผล (ตัวอย่าง)</h3>
+
+            <div class="eval-row">
+              <div class="eval-label">
+                <span data-i18n="eval1">1. กิจกรรม Workshop ระหว่างเรียน</span>
+                <span>30%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width: 30%;"></div></div>
+            </div>
+
+            <div class="eval-row">
+              <div class="eval-label">
+                <span data-i18n="eval2">2. การวางแผนโครงสร้างและ Brand Blueprint</span>
+                <span>20%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width: 20%;"></div></div>
+            </div>
+
+            <div class="eval-row">
+              <div class="eval-label">
+                <span data-i18n="eval3">3. โปรเจกต์เว็บไซต์ธุรกิจ (Final Project & Deploy)</span>
+                <span>35%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width: 35%;"></div></div>
+            </div>
+
+            <div class="eval-row">
+              <div class="eval-label">
+                <span data-i18n="eval4">4. การนำเสนอผลงาน (Pitching) และการมีส่วนร่วม</span>
+                <span>15%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width: 15%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         FAQ Section
+         ========================================= -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">FAQ</span>
+          <h2 class="section-title" data-i18n="faqTitle">คำถามที่พบบ่อย</h2>
+        </div>
+
+        <div class="accordion reveal">
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false">
+              <span data-i18n="faq1Q">ไม่เคยเขียนโค้ดมาก่อนเลย จะเรียนทันไหม?</span>
+              <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-content" data-i18n="faq1A">
+                เรียนได้แน่นอนครับ รายวิชานี้ออกแบบด้วยแนวคิด AI Vibecode ที่เริ่มจากภาษาธรรมชาติและการเข้าใจโจทย์ธุรกิจ ผู้เรียนจะได้เรียนรู้วิธีสั่งงาน ตรวจสอบ และปรับแก้โค้ดทีละขั้นตอนโดยไม่ต้องมีพื้นฐานโปรแกรมมิ่งมาก่อน
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false">
+              <span data-i18n="faq2Q">ต้องใช้คอมพิวเตอร์สเปกสูง หรือเสียค่าซอฟต์แวร์เพิ่มเติมไหม?</span>
+              <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-content" data-i18n="faq2A">
+                สามารถใช้คอมพิวเตอร์โน้ตบุ๊กทั่วไปที่เชื่อมต่ออินเทอร์เน็ตได้ครับ เครื่องมือ AI และแพลตฟอร์มนำเว็บไซต์ขึ้นออนไลน์ที่ใช้ในรายวิชามีเวอร์ชันฟรีที่เพียงพอสำหรับการเรียนและสร้างโปรเจกต์จริง
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false">
+              <span data-i18n="faq3Q">เรียนจบแล้วจะได้เว็บไซต์ที่ใช้งานได้จริงเลยหรือไม่?</span>
+              <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-content" data-i18n="faq3A">
+                ใช่ครับ ผู้เรียนทุกคนจะมีโปรเจกต์เว็บไซต์ธุรกิจของตนเองอย่างน้อย 1 เว็บไซต์ ที่ถูกนำขึ้นออนไลน์จริง (มีลิงก์ URL สำหรับเปิดใช้งานบนคอมพิวเตอร์และมือถือ) พร้อมนำไปใช้ในธุรกิจหรือใส่ใน Portfolio ได้ทันที
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         CTA & Course Info
+         ========================================= -->
+    <section id="contact">
+      <div class="container reveal">
+        <div class="cta-box">
+          <span class="section-tag">Ready to Build?</span>
+          <h2 data-i18n="ctaTitle">พร้อมเปลี่ยนไอเดียธุรกิจให้เป็นเว็บไซต์จริงหรือยัง?</h2>
+          <p data-i18n="ctaDesc">
+            เริ่มต้นเรียนรู้ทักษะการสร้างเว็บไซต์ทางธุรกิจด้วย AI Vibecode
+            สอบถามรายละเอียดตารางเรียน แผนการสอน หรือแจ้งความสนใจลงทะเบียนได้ทันที
+          </p>
+
+          <div class="course-meta-bar">
+            <span data-i18n-html="metaCode"><strong>รหัสวิชา:</strong> [ระบุรหัสวิชา เช่น BUS-301]</span>
+            <span data-i18n-html="metaCredit"><strong>หน่วยกิต:</strong> [เช่น 3 (2-2-5)]</span>
+            <span data-i18n-html="metaInstructor"><strong>ผู้สอน:</strong> [ระบุชื่อผู้สอน / ภาควิชา]</span>
+          </div>
+
+          <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="openRegisterModal()" data-i18n="ctaBtn1">ลงทะเบียนความสนใจ / ติดต่อผู้สอน</button>
+            <a href="#syllabus" class="btn btn-secondary" data-i18n="ctaBtn2">ทบทวนแผนการเรียน</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================
+       Footer
+       ========================================= -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="brand">
+          <span class="brand-icon">AI</span>
+          <span>
+            <span data-i18n="footerBrandTitle">การพัฒนาเว็บไซต์ทางธุรกิจ ด้วย AI Vibecode</span>
+            <span class="brand-sub" data-i18n="footerBrandSub">[ชื่อคณะ / สถาบันการศึกษา หรือ องค์กรของคุณ]</span>
+          </span>
+        </div>
+        <div class="footer-links">
+          <a href="#about" data-i18n="navAbout">เกี่ยวกับวิชา</a>
+          <a href="#outcomes" data-i18n="navOutcomes">สิ่งที่จะได้เรียนรู้</a>
+          <a href="#syllabus" data-i18n="navSyllabus">เนื้อหาหลักสูตร</a>
+          <a href="#projects" data-i18n="navProjects">โปรเจกต์ตัวอย่าง</a>
+          <a href="#faq" data-i18n="navFaq">FAQ</a>
+        </div>
+      </div>
+      <div class="copyright" data-i18n="copyright">
+        © 2026 รายวิชา การพัฒนาเว็บไซต์ทางธุรกิจ ด้วย AI Vibecode • โครงสร้างแยกไฟล์ (HTML / CSS / JS)
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================
+       Modal: Registration / Inquiry
+       ========================================= -->
+  <div class="modal-backdrop" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="registerModalTitle">
+    <div class="modal-dialog">
+      <button class="modal-close" onclick="closeModal('registerModal')" aria-label="Close">✕</button>
+      <div id="registerFormWrap">
+        <span class="section-tag" style="margin-bottom:10px;">Course Inquiry</span>
+        <h3 id="registerModalTitle" style="font-size:1.35rem; margin-bottom:6px;" data-i18n="regTitle">ลงทะเบียนความสนใจ / สอบถามข้อมูล</h3>
+        <p style="color:var(--text-secondary); font-size:0.92rem; margin-bottom:20px;" data-i18n="regDesc">
+          กรอกข้อมูลเบื้องต้นเพื่อรับแผนการสอนหรือสอบถามรายละเอียดรายวิชา (แบบฟอร์มจำลองสำหรับหน้าเว็บ)
+        </p>
+
+        <form id="inquiryForm">
+          <div class="form-group">
+            <label for="fullName" data-i18n="regNameLabel">ชื่อ - นามสกุล</label>
+            <input type="text" id="fullName" data-i18n-placeholder="regNamePh" placeholder="เช่น นายสมชาย ใจดี" required />
+          </div>
+          <div class="form-group">
+            <label for="email" data-i18n="regEmailLabel">อีเมลติดต่อ</label>
+            <input type="email" id="email" placeholder="example@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="role" data-i18n="regRoleLabel">สถานะผู้สนใจ</label>
+            <select id="role">
+              <option value="student" data-i18n="regRole1">นักศึกษา</option>
+              <option value="entrepreneur" data-i18n="regRole2">ผู้ประกอบการ / เจ้าของธุรกิจ</option>
+              <option value="general" data-i18n="regRole3">บุคคลทั่วไปที่สนใจอัปสกิล</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="idea" data-i18n="regIdeaLabel">ไอเดียเว็บไซต์ธุรกิจที่อยากสร้าง (ไม่บังคับ)</label>
+            <textarea id="idea" rows="3" data-i18n-placeholder="regIdeaPh" placeholder="เช่น เว็บร้านอาหาร, เว็บแนะนำบริการ, หรือ Landing Page สินค้า..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="regSubmit">ส่งข้อมูลสอบถาม</button>
+        </form>
+      </div>
+
+      <div class="form-success" id="registerSuccess">
+        <div style="width:56px; height:56px; border-radius:50%; background:rgba(34,197,94,0.16); color:#22c55e; display:grid; place-items:center; font-size:1.6rem; margin:0 auto 14px;">✓</div>
+        <h3 style="margin-bottom:8px;" data-i18n="regSuccessTitle">บันทึกข้อมูลเรียบร้อยแล้ว!</h3>
+        <p style="color:var(--text-secondary); font-size:0.94rem; margin-bottom:20px;" data-i18n="regSuccessDesc">
+          ขอบคุณที่ให้ความสนใจรายวิชา การพัฒนาเว็บไซต์ทางธุรกิจ ด้วย AI Vibecode
+        </p>
+        <button class="btn btn-secondary btn-sm" onclick="closeModal('registerModal')" data-i18n="closeBtn">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       Modal: Project Details
+       ========================================= -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="modal-dialog">
+      <button class="modal-close" onclick="closeModal('projectModal')" aria-label="Close">✕</button>
+      <img id="pmImg" class="modal-banner-img" src="images/project-cafe.jpg" alt="Project preview" />
+      <span class="section-tag" id="pmCategory" style="margin-bottom:10px;">Category</span>
+      <h3 id="projectModalTitle" style="font-size:1.4rem; margin-bottom:10px;">Project Title</h3>
+      <p id="pmDesc" style="color:var(--text-secondary); font-size:0.95rem; margin-bottom:18px;"></p>
+
+      <div style="background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:12px; padding:16px; margin-bottom:18px;">
+        <strong style="display:block; font-size:0.86rem; color:var(--accent-2); margin-bottom:6px;" data-i18n="pmPromptHeading">แนวทางการสั่งงานด้วย AI Vibecode:</strong>
+        <p id="pmPrompt" style="font-size:0.9rem; color:var(--text-primary);"></p>
+      </div>
+
+      <div style="margin-bottom:20px;">
+        <strong style="display:block; font-size:0.88rem; margin-bottom:8px;" data-i18n="pmFeatHeading">องค์ประกอบธุรกิจที่ได้รับ:</strong>
+        <ul id="pmFeatures" class="syllabus-list" style="margin-bottom:0;"></ul>
+      </div>
+
+      <button class="btn btn-primary btn-sm" style="width:100%;" onclick="closeModal('projectModal')" data-i18n="gotItBtn">รับทราบ</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
